@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <link href="~/StyleSheet.css" rel="stylesheet">
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div class="navbar-brand">
+                Employee Management System
+            </div>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/Employee">Employee</a></li>
+                <li><a href="/Departments">Department</a></li>
+                <li><a href="/About">About</a></li>
+                <li><a href="/Contact">Contact</a></li>
+            </ul>
+
+            <div class="navbar-right">
+                <li><a href="/Login">Guest</a></li>
+            </div>
+        </div>
+    </div>
+    <div class="page-content">
+        @RenderBody()
+    </div>
+    <div class="footer">2025 Employee Management System. All rights reserved.</div>
+</body>
+</html>
