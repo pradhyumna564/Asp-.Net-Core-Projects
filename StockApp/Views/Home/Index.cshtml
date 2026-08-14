@@ -1,0 +1,34 @@
+﻿@model StockApp.Model.Stock
+@{
+    ViewBag.Title = "Home";
+}
+
+<div class="box trading-panel">
+    <div class="flex trading-panel-flex">
+        <div id="stock-price-panel">
+            <div class="stock">
+                <h1>@Model.stockSymbol</h1>
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td>Current Price:</td>
+                            <td>@Model.CurrentPrice</td>
+                        </tr>
+                        <tr>
+                            <td>Highest Price:</td>
+                            <td>@Model.HighestPrice</td>
+                        </tr>
+                        <tr>
+                            <td>Lowest Price:</td>
+                            <td>@Model.LowestPrice</td>
+                        </tr>
+                        <tr>
+                            <td>Open Price:</td>
+                            <td>@Model.OpenPrice</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
