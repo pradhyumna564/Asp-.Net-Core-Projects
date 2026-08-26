@@ -1,0 +1,33 @@
+﻿using Entities;
+using ServiceContract.Enums;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Text;
+
+namespace ServiceContract.DTO
+{
+    public class PersonUpdateRequest
+    {
+        public Guid PersonID { get; set; }
+
+        [Required(ErrorMessage = "Person Name can't be blank")]
+        public string? PersonName { get; set; }
+
+        [Required(ErrorMessage = "Email can't be blank")]
+        [EmailAddress(ErrorMessage = "Email value should be a valid email")]
+        public string? Email { get; set; }
+
+        public string? PhoneNumber { get; set; }
+        public DateTime? DateOfBirth { get; set; }
+        public GenderOptions? Gender { get; set; }
+        public string? Address { get; set; }
+        public Guid CountryId { get; set; }
+        public bool ReceiveNewsLetter { get; set; }
+
+        public Person ToPerson()
+        {
+            return new Person() { PersonID = PersonID, PersonName = PersonName, Email = Email, DateofBirth = DateOfBirth, Gender = Gender.ToString(), Address = Address, CountryId = CountryId, ReceiveNewsLetter = ReceiveNewsLetter };
+        }
+    }
+}

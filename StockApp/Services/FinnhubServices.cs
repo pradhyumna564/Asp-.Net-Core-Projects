@@ -6,10 +6,41 @@ namespace StockApp.Services
     public class FinnhubServices : IFinnhubService
     {
         private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IConfiguration _configuration;
 
-        public FinnhubServices(IHttpClientFactory httpClientFactory)
+        public FinnhubServices(IHttpClientFactory httpClientFactory, IConfiguration configuration)
         {
             _httpClientFactory = httpClientFactory;
+            _configuration = configuration;
+        }
+
+        public async Task<Dictionary<string, object>?> GetCompanyProfile(string stockSymbol)
+        {
+            using (HttpClient httpClient = _httpClientFactory.CreateClient())
+            {
+                HttpRequestMessage httpRequest = new HttpRequestMessage()
+                {
+                    RequestUri = new Uri($"https://finnhub.io/docs/api/company-profile2?symbol={stockSymbol}&token={_configuration["FinnhubToken"]}"),
+                    Method = HttpMethod.Get,
+                };
+
+                HttpResponseMessage httpResponse = await httpClient.SendAsync(httpRequest);
+
+                Stream responseStreamstream = await httpResponse.Content.ReadAsStreamAsync();
+
+                StreamReader streamReader = new StreamReader(responseStreamstream);
+
+                string responseCOntent = await streamReader.ReadToEndAsync();
+                Dictionary<string, object>?companyProfile = JsonSerializer.Deserialize<Dictionary<string, object>>(responseCOntent);
+
+                if (companyProfile == null)
+                    throw new InvalidOperationException("No Response from finnhub server");
+
+                if (companyProfile.ContainsKey("Error"))
+                    throw new InvalidOperationException("No Response from finnhub server");
+
+                return companyProfile;
+            }
         }
 
         public async Task<Dictionary<string, object>?> GetStockDataAsync(string stockSymbol)
@@ -18,7 +49,7 @@ namespace StockApp.Services
             {
                 HttpRequestMessage httpRequest = new HttpRequestMessage()
                 {
-                    RequestUri = new Uri($"https://finnhub.io/api/v1/quote?symbol={stockSymbol}&token=d9ut4u1r01qv408i2bugd9ut4u1r01qv408i2bv0"),
+                    RequestUri = new Uri($"https://finnhub.io/api/v1/quote?symbol={stockSymbol}&token={_configuration["FinnhubToken"]}"),
                     Method = HttpMethod.Get,
                 };
 

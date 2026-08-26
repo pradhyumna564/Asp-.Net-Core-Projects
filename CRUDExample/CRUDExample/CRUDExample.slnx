@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../CRUDTests/CRUDTests.csproj" />
+  <Project Path="../Entities/Entities.csproj" />
+  <Project Path="../ServiceContract/ServiceContract.csproj" />
+  <Project Path="../Services/Services.csproj" />
+  <Project Path="CRUDExample.csproj" />
+</Solution>
