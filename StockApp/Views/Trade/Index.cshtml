@@ -14,7 +14,48 @@
 
                 <div class="stock">
                     <h1 class="stock-title">@Model.StockName (@Model.StockSymbol)</h1>
-                    <h2 class="stock-price"><small class="text-grey">$</small> <span class="price">@Model.Price.ToString("N")</span></h2>
+
+                    <div class="flex">
+                        <div class="stock-price-box">
+                            <div class="stock-price-label">Current Price</div>
+                            <div class="stock-price">
+                                <small class="text-grey">$</small>
+                                <span>
+                                    @Model.CurrentPrice.ToString("N")
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="stock-price-box">
+                            <div class="stock-price-label">Opening Price</div>
+                            <div class="stock-price">
+                                <small class="text-grey">$</small>
+                                <span>
+                                    @Model.OpeningPrice.ToString("N")
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="stock-price-box">
+                            <div class="stock-price-label">Highest Price</div>
+                            <div class="stock-price">
+                                <small class="text-grey">$</small>
+                                <span>
+                                    @Model.HighestPrice.ToString("N")
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stock-price-box">
+                            <div class="stock-price-label">Lowest Price</div>
+                            <div class="stock-price">
+                                <small class="text-grey">$</small>
+                                <span>
+                                    @Model.LowestPrice.ToString("N")
+                                </span>
+                            </div>
+                        </div>
+                        @* <h2 class="stock-price"><small class="text-grey">$</small> <span class="price">@Model.Price.ToString("N")</span></h2> *@
+                    </div>
                 </div>
 
                 <div class="date"></div>

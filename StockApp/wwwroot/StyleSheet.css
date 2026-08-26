@@ -563,9 +563,22 @@ a.link-hover:hover
     color: #0a8ac6;
 }
 
-.stock-price
-{
-    font-size: 4.5em;
+.stock-price {
+    font-size: inherit;
+    display: inline;
+}
+
+.stock-price-box {
+    flex: 1;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+.stock-price-label {
+    font-size: 1.2em;
+    margin-bottom: 10px;
 }
 
 .trading-panel

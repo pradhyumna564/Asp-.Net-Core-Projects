@@ -20,7 +20,7 @@ namespace StockApp.Services
             {
                 HttpRequestMessage httpRequest = new HttpRequestMessage()
                 {
-                    RequestUri = new Uri($"https://finnhub.io/docs/api/company-profile2?symbol={stockSymbol}&token={_configuration["FinnhubToken"]}"),
+                    RequestUri = new Uri($"https://finnhub.io/api/v1/stock/profile2?symbol={stockSymbol}&token={_configuration["FinnhubToken"]}"),
                     Method = HttpMethod.Get,
                 };
 
@@ -30,8 +30,9 @@ namespace StockApp.Services
 
                 StreamReader streamReader = new StreamReader(responseStreamstream);
 
-                string responseCOntent = await streamReader.ReadToEndAsync();
-                Dictionary<string, object>?companyProfile = JsonSerializer.Deserialize<Dictionary<string, object>>(responseCOntent);
+                string responseContent = await streamReader.ReadToEndAsync();
+
+                Dictionary<string, object>? companyProfile = JsonSerializer.Deserialize<Dictionary<string, object>>(responseContent);
 
                 if (companyProfile == null)
                     throw new InvalidOperationException("No Response from finnhub server");
@@ -43,7 +44,7 @@ namespace StockApp.Services
             }
         }
 
-        public async Task<Dictionary<string, object>?> GetStockDataAsync(string stockSymbol)
+        public async Task<Dictionary<string, object>?> GetStockPriceQuote(string stockSymbol)
         {
             using (HttpClient httpClient = _httpClientFactory.CreateClient())
             {
@@ -57,7 +58,7 @@ namespace StockApp.Services
 
                 Stream responseStream = await httpResponse.Content.ReadAsStreamAsync();
 
-                StreamReader streamReader = new StreamReader(responseStream);
+                StreamReader streamReader = new StreamReader(responseStream);   
 
                 string responseContent = await streamReader.ReadToEndAsync();
 

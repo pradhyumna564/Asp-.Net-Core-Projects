@@ -2,6 +2,6 @@
 {
     public class TradingOptions
     {
-        public string? DeafultStockSymbol { get; set; }
+        public string? DefaultStockSymbol { get; set; }
     }
 }

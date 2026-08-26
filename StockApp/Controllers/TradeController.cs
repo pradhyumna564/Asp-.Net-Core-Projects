@@ -10,7 +10,7 @@ namespace StockApp.Controllers
         private readonly TradingOptions _tradingOptions;
         private readonly IFinnhubService _finnhubService;
         private readonly IConfiguration _configuration;
-        public TradeController(IOptions<TradingOptions> tradingOptions,IFinnhubService finnhubService, IConfiguration configuration)
+        public TradeController(IOptions<TradingOptions> tradingOptions, IFinnhubService finnhubService, IConfiguration configuration)
         {
             _finnhubService = finnhubService;
             _configuration = configuration;
@@ -20,20 +20,33 @@ namespace StockApp.Controllers
         [Route("/")]
         public async Task<IActionResult> Index()
         {
-            if (string.IsNullOrEmpty(_tradingOptions.DeafultStockSymbol))
+            if (string.IsNullOrEmpty(_tradingOptions.DefaultStockSymbol))
             {
-                _tradingOptions.DeafultStockSymbol = "MSFT";
+                _tradingOptions.DefaultStockSymbol = "MSFT";
             }
-            Dictionary<string, object>? GetCompanyProfile = await _finnhubService.GetStockDataAsync(_tradingOptions.DeafultStockSymbol);
+            Dictionary<string, object>? companyProfileDictionary = await _finnhubService.GetCompanyProfile(_tradingOptions.DefaultStockSymbol);
 
-            StockTrade stockTrade = new StockTrade
+            Dictionary<string, object>? stockQuoteDictionary = await _finnhubService.GetStockPriceQuote(_tradingOptions.DefaultStockSymbol);
+
+            StockTrade stockTrade = new StockTrade() { StockSymbol = _tradingOptions.DefaultStockSymbol };
+
+            if (companyProfileDictionary != null && stockQuoteDictionary != null)
             {
-                //stockSymbol = "AAPL",
-                //CurrentPrice = Convert.ToDouble(stockData["c"].ToString()),
-                //HighestPrice = Convert.ToDouble(stockData["h"].ToString()),
-                //LowestPrice = Convert.ToDouble(stockData["l"].ToString()),
-                //OpenPrice = Convert.ToDouble(stockData["o"].ToString())
-            };
+                stockTrade = new StockTrade()
+                {
+                    StockSymbol = Convert.ToString(companyProfileDictionary["ticker"]),
+                    StockName = Convert.ToString(companyProfileDictionary["name"]),
+                    CurrentPrice = Convert.ToDouble(stockQuoteDictionary["c"].ToString()),
+                    HighestPrice = Convert.ToDouble(stockQuoteDictionary["h"].ToString()),
+                    LowestPrice = Convert.ToDouble(stockQuoteDictionary["l"].ToString()),
+                    OpeningPrice = Convert.ToDouble(stockQuoteDictionary["o"].ToString()),
+
+                };
+            }
+
+            //Send Finnhub token to view
+            ViewBag.FinnhubToken = _configuration["FinnhubToken"];
+
             return View(stockTrade);
         }
     }
