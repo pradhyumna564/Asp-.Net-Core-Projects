@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using StockApp.Models;
-using StockApp.ServiceContract;
+using ServiceContracts;
+using Services;
 
 namespace StockApp.Controllers
 {

@@ -1,7 +1,8 @@
-﻿using StockApp.ServiceContract;
+﻿using ServiceContracts;
 using System.Text.Json;
+using Microsoft.Extensions.Configuration;
 
-namespace StockApp.Services
+namespace Services
 {
     public class FinnhubServices : IFinnhubService
     {

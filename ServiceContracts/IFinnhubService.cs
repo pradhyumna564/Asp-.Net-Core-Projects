@@ -1,4 +1,4 @@
-﻿namespace StockApp.ServiceContract
+﻿namespace ServiceContracts
 {
     public interface IFinnhubService
     {

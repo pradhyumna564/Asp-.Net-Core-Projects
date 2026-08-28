@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="../Entities/Entities.csproj" Id="2c698535-abbb-4591-9120-dd98a069ed83" />
+  <Project Path="../ServiceContracts/ServiceContracts.csproj" Id="f8dfddbe-5b23-418a-b973-8cc411c8e97c" />
+  <Project Path="../Services/Services.csproj" Id="ad7b1b9e-5ccd-4566-b71a-9d474de76683" />
+  <Project Path="../UnitTests/UnitTests.csproj" Id="076f22df-00dd-417d-bfab-43ce0afed772" />
   <Project Path="StockApp.csproj" />
 </Solution>

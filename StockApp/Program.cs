@@ -1,6 +1,6 @@
 using StockApp;
-using StockApp.ServiceContract;
-using StockApp.Services;
+using ServiceContracts;
+using Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
