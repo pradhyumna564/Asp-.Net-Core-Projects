@@ -28,11 +28,11 @@ namespace ServiceContract.DTO
                 PersonName = PersonName,
                 Email = Email,
                 PhoneNumber = PhoneNumber,
-                DateofBirth = DateofBirth,
+                DateOfBirth = DateofBirth,
                 Gender = Gender.ToString(),
                 Address = Address,
-                CountryId = CountryId,
-                ReceiveNewsLetter = ReceiveNewsLetter,
+                CountryID = CountryId,
+                ReceiveNewsLetters = ReceiveNewsLetter,
             };
             return person;
         }

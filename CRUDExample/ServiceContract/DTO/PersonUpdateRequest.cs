@@ -27,7 +27,7 @@ namespace ServiceContract.DTO
 
         public Person ToPerson()
         {
-            return new Person() { PersonID = PersonID, PersonName = PersonName, Email = Email, DateofBirth = DateOfBirth, Gender = Gender.ToString(), Address = Address, CountryId = CountryId, ReceiveNewsLetter = ReceiveNewsLetter };
+            return new Person() { PersonID = PersonID, PersonName = PersonName, Email = Email, DateOfBirth = DateOfBirth, Gender = Gender.ToString(), Address = Address, CountryID = CountryId, ReceiveNewsLetters = ReceiveNewsLetter };
         }
     }
 }

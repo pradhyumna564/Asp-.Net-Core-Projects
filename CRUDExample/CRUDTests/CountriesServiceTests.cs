@@ -11,7 +11,7 @@ namespace CRUDTests
 
         public CountriesServiceTests()
         {
-            _countriesService = new CountriesService();
+            _countriesService = new CountriesService(false);
         }
 
         [Fact]

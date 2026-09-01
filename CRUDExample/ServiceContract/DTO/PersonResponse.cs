@@ -62,12 +62,12 @@ namespace ServiceContract.DTO
                 PersonName = person.PersonName,
                 Email = person.Email,
                 PhoneNumber = person.PhoneNumber,
-                DateofBirth = person.DateofBirth,
+                DateofBirth = person.DateOfBirth,
                 Gender = person.Gender,
                 Address = person.Address,
-                CountryId = person.CountryId,
-                ReceiveNewsLetter = person.ReceiveNewsLetter,
-                Age = person.DateofBirth.HasValue?(DateTime.Now-person.DateofBirth.Value).TotalDays / 365.25 : null
+                CountryId = person.CountryID,
+                ReceiveNewsLetter = person.ReceiveNewsLetters,
+                Age = person.DateOfBirth.HasValue?(DateTime.Now-person.DateOfBirth.Value).TotalDays / 365.25 : null
             };
         }
     }

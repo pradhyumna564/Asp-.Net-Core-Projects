@@ -7,4 +7,9 @@
     <UserSecretsId>0de510c4-efa6-42e2-a9d6-2761502b1b21</UserSecretsId>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ServiceContract\ServiceContract.csproj" />
+    <ProjectReference Include="..\Services\Services.csproj" />
+  </ItemGroup>
+
 </Project>
