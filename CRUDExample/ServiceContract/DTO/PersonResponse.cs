@@ -10,11 +10,11 @@ namespace ServiceContract.DTO
         public string? PersonName { get; set; }
         public string? Email { get; set; }
         public string? PhoneNumber { get; set; }
-        public DateTime? DateofBirth { get; set; }
+        public DateTime? DateOfBirth { get; set; }
         public string? Gender { get; set; }
         public string? Address { get; set; }
-        public Guid CountryId { get; set; }
-        public bool ReceiveNewsLetter { get; set; }
+        public Guid? CountryID { get; set; }
+        public bool ReceiveNewsLetters { get; set; }
         public double? Age { get; set; }
         public string? Country { get; set; }
 
@@ -29,11 +29,11 @@ namespace ServiceContract.DTO
                    PersonName == person.PersonName &&
                    Email == person.Email &&
                    PhoneNumber == person.PhoneNumber &&
-                   DateofBirth == person.DateofBirth &&
+                   DateOfBirth == person.DateOfBirth &&
                    Gender == person.Gender &&
                    Address == person.Address &&
-                   CountryId == person.CountryId &&
-                   ReceiveNewsLetter == person.ReceiveNewsLetter;
+                   CountryID == person.CountryID &&
+                   ReceiveNewsLetters == person.ReceiveNewsLetters;
         }
 
         public override int GetHashCode()
@@ -43,12 +43,12 @@ namespace ServiceContract.DTO
 
         public override string ToString()
         {
-            return $"Person ID: {PersonID}, Person Name: {PersonName}, Email: {Email}, Date of Birth: {DateofBirth?.ToString("dd MMM yyyy")}, Gender: {Gender}, Country ID: {CountryId}, Country: {Country}, Address: {Address}, Receive News Letters: {ReceiveNewsLetter}";
+            return $"Person ID: {PersonID}, Person Name: {PersonName}, Email: {Email}, Date of Birth: {DateOfBirth?.ToString("dd MMM yyyy")}, Gender: {Gender}, Country ID: {CountryID}, Country: {Country}, Address: {Address}, Receive News Letters: {ReceiveNewsLetters}";
         }
 
         public PersonUpdateRequest ToPersonUpdateRequest()
         {
-            return new PersonUpdateRequest() { PersonID = PersonID, PersonName = PersonName, Email = Email, DateOfBirth = DateofBirth, Gender = (GenderOptions)Enum.Parse(typeof(GenderOptions), Gender, true), Address = Address, CountryId = CountryId, ReceiveNewsLetter = ReceiveNewsLetter };
+            return new PersonUpdateRequest() { PersonID = PersonID, PersonName = PersonName, Email = Email, DateOfBirth = DateOfBirth, Gender = (GenderOptions)Enum.Parse(typeof(GenderOptions), Gender, true), Address = Address, CountryID = CountryID, ReceiveNewsLetters = ReceiveNewsLetters };
         }
     }
 
@@ -61,13 +61,13 @@ namespace ServiceContract.DTO
                 PersonID = person.PersonID,
                 PersonName = person.PersonName,
                 Email = person.Email,
-                PhoneNumber = person.PhoneNumber,
-                DateofBirth = person.DateOfBirth,
+                DateOfBirth = person.DateOfBirth,
                 Gender = person.Gender,
                 Address = person.Address,
-                CountryId = person.CountryID,
-                ReceiveNewsLetter = person.ReceiveNewsLetters,
-                Age = person.DateOfBirth.HasValue?(DateTime.Now-person.DateOfBirth.Value).TotalDays / 365.25 : null
+                CountryID = person.CountryID,
+                ReceiveNewsLetters = person.ReceiveNewsLetters,
+                Age = person.DateOfBirth.HasValue?(Math.Round((DateTime.Now - person.DateOfBirth.Value).TotalDays / 365.25)) : null,
+                Country = person.Country?.CountryName
             };
         }
     }

@@ -22,12 +22,12 @@ namespace ServiceContract.DTO
         public DateTime? DateOfBirth { get; set; }
         public GenderOptions? Gender { get; set; }
         public string? Address { get; set; }
-        public Guid CountryId { get; set; }
-        public bool ReceiveNewsLetter { get; set; }
+        public Guid? CountryID { get; set; }
+        public bool ReceiveNewsLetters { get; set; }
 
         public Person ToPerson()
         {
-            return new Person() { PersonID = PersonID, PersonName = PersonName, Email = Email, DateOfBirth = DateOfBirth, Gender = Gender.ToString(), Address = Address, CountryID = CountryId, ReceiveNewsLetters = ReceiveNewsLetter };
+            return new Person() { PersonID = PersonID, PersonName = PersonName, Email = Email, DateOfBirth = DateOfBirth, Gender = Gender.ToString(), Address = Address, CountryID = CountryID, ReceiveNewsLetters = ReceiveNewsLetters };
         }
     }
 }

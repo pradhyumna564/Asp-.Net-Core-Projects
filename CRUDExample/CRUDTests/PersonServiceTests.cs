@@ -7,6 +7,7 @@ using ServiceContract.Enums;
 using Services;
 using Xunit;
 using Xunit.Abstractions;
+using Microsoft.EntityFrameworkCore;
 
 namespace CRUDTests
 {
@@ -18,24 +19,24 @@ namespace CRUDTests
 
         public PersonServiceTests(ITestOutputHelper testOutputHelper)
         {
-            _personService = new PersonService(false);
-            _countriesService = new CountriesService(false);
+            _countriesService = new CountriesService(new PersonsDbContext(new DbContextOptionsBuilder<PersonsDbContext>().Options));
+            _personService = new PersonService(new PersonsDbContext(new DbContextOptionsBuilder<PersonsDbContext>().Options), _countriesService);
             _testOutputHelper = testOutputHelper;
         }
 
-        List<PersonResponse> AddPersonDetails()
+        async Task<List<PersonResponse>> AddPersonDetails()
         {
             CountryAddRequest? _countryAddRequest1 = new CountryAddRequest() { CountryName = "India" };
             CountryAddRequest? _countryAddRequest2 = new CountryAddRequest() { CountryName = "Japan" };
 
-            CountryResponse country_response_1 = _countriesService.AddCountry(_countryAddRequest1);
-            CountryResponse country_response_2 = _countriesService.AddCountry(_countryAddRequest2);
+            CountryResponse country_response_1 = await _countriesService.AddCountry(_countryAddRequest1);
+            CountryResponse country_response_2 = await _countriesService.AddCountry(_countryAddRequest2);
 
-            PersonAddRequest person_request_1 = new PersonAddRequest() { PersonName = "Smith", Email = "smith@example.com", Gender = GenderOptions.Male, Address = "address of smith", CountryId = country_response_1.CountryID, DateofBirth = DateTime.Parse("2002-05-06"), ReceiveNewsLetter = true };
+            PersonAddRequest person_request_1 = new PersonAddRequest() { PersonName = "Smith", Email = "smith@example.com", Gender = GenderOptions.Male, Address = "address of smith", CountryID = country_response_1.CountryID, DateOfBirth = DateTime.Parse("2002-05-06"), ReceiveNewsLetters = true };
 
-            PersonAddRequest person_request_2 = new PersonAddRequest() { PersonName = "Mary", Email = "mary@example.com", Gender = GenderOptions.Female, Address = "address of mary", CountryId = country_response_2.CountryID, DateofBirth = DateTime.Parse("2000-02-02"), ReceiveNewsLetter = false };
+            PersonAddRequest person_request_2 = new PersonAddRequest() { PersonName = "Mary", Email = "mary@example.com", Gender = GenderOptions.Female, Address = "address of mary", CountryID = country_response_2.CountryID, DateOfBirth = DateTime.Parse("2000-02-02"), ReceiveNewsLetters = false };
 
-            PersonAddRequest person_request_3 = new PersonAddRequest() { PersonName = "Rahman", Email = "rahman@example.com", Gender = GenderOptions.Male, Address = "address of rahman", CountryId = country_response_2.CountryID, DateofBirth = DateTime.Parse("1999-03-03"), ReceiveNewsLetter = true };
+            PersonAddRequest person_request_3 = new PersonAddRequest() { PersonName = "Rahman", Email = "rahman@example.com", Gender = GenderOptions.Male, Address = "address of rahman", CountryID = country_response_2.CountryID, DateOfBirth = DateTime.Parse("1999-03-03"), ReceiveNewsLetters = true };
 
             List<PersonAddRequest> person_requests = new List<PersonAddRequest>() { person_request_1, person_request_2, person_request_3 };
 
@@ -43,7 +44,7 @@ namespace CRUDTests
 
             foreach (var personrequest in person_requests)
             {
-                person_response_list_from_add.Add(_personService.AddPerson(personrequest));
+                person_response_list_from_add.Add(await     _personService.AddPerson(personrequest));
             }
 
             return person_response_list_from_add;
@@ -54,45 +55,44 @@ namespace CRUDTests
         //3. proper person details
 
         [Fact]
-        public void AddPerson_IsNull()
+        public async Task AddPerson_IsNull()
         {
             PersonAddRequest? personAddRequest = null;
-            Assert.Throws<ArgumentNullException>(() =>
+            await Assert.ThrowsAsync<ArgumentNullException>(async() =>
             {
                 //Act
-                _personService.AddPerson(personAddRequest);
+                await _personService.AddPerson(personAddRequest);
             });
         }
 
         [Fact]
-        public void AddPerson_NameIsNull()
+        public async Task AddPerson_NameIsNull()
         {
             PersonAddRequest? personAddRequest = new PersonAddRequest() { PersonName = null };
 
-            Assert.Throws<ArgumentException>(() =>
+            await Assert.ThrowsAsync<ArgumentException>(async () =>
             {
                 //Act
-                _personService.AddPerson(personAddRequest);
+                await _personService.AddPerson(personAddRequest);
             });
         }
 
         [Fact]
-        public void AddPerson_ProperDetails()
+        public async Task AddPerson_ProperDetails()
         {
             PersonAddRequest? personAddRequest = new PersonAddRequest()
             {
                 PersonName = "John Doe",
                 Email = "john.doe@example.com",
                 Address = "123 Main St",
-                CountryId = new Guid(),
-                DateofBirth = DateTime.Parse("2000-01-01"),
+                CountryID = new Guid(),
+                DateOfBirth = DateTime.Parse("2000-01-01"),
                 Gender = GenderOptions.Male,
-                PhoneNumber = "1234567890",
-                ReceiveNewsLetter = true
+                ReceiveNewsLetters = true
             };
 
-            PersonResponse person_response_from_add = _personService.AddPerson(personAddRequest);
-            List<PersonResponse> responseList = _personService.GetAllPersons();
+            PersonResponse person_response_from_add = await _personService.AddPerson(personAddRequest);
+            List<PersonResponse> responseList = await _personService.GetAllPersons();
 
             Assert.True(person_response_from_add.PersonID != Guid.Empty);
 
@@ -100,27 +100,27 @@ namespace CRUDTests
         }
 
         [Fact]
-        public void GetPersonById_IsNull()
+        public async Task GetPersonById_IsNull()
         {
             Guid? personId = null;
-            Assert.Throws<ArgumentNullException>(() =>
+            await Assert.ThrowsAsync<ArgumentNullException>(async () =>
             {
                 //Act
-                _personService.GetPersonById(personId);
+                await _personService.GetPersonById(personId);
             });
         }
 
         [Fact]
-        public void GetPersonById_ValidId()
+        public async Task GetPersonById_ValidId()
         {
             //Arrange
             Guid? personId = Guid.NewGuid();
-            PersonResponse? person = _personService.GetPersonById(personId);
+            PersonResponse? person = await _personService.GetPersonById(personId);
             Assert.Null(person);
         }
 
         [Fact]
-        public void GetPersonById_GetWithValidPersonId()
+        public async Task GetPersonById_GetWithValidPersonId()
         {
             //Arrange
             PersonAddRequest? addedPerson = new PersonAddRequest()
@@ -128,28 +128,27 @@ namespace CRUDTests
                 PersonName = "Jane Doe",
                 Email = "jane.doe@example.com",
                 Address = "456 Elm St",
-                CountryId = new Guid(),
-                DateofBirth = DateTime.Parse("1995-05-15"),
+                CountryID = new Guid(),
+                DateOfBirth = DateTime.Parse("1995-05-15"),
                 Gender = GenderOptions.Female,
-                PhoneNumber = "0987654321",
-                ReceiveNewsLetter = false
+                ReceiveNewsLetters = false
             };
 
-            PersonResponse? response = _personService.AddPerson(addedPerson);
+            PersonResponse? response = await _personService.AddPerson(addedPerson);
             Guid? personId = response.PersonID;
 
-            PersonResponse? personResponse = _personService.GetPersonById(personId);
+            PersonResponse? personResponse = await _personService.GetPersonById(personId);
             Assert.NotNull(personResponse);
             Assert.Equal(personId, personResponse.PersonID);
         }
 
         [Fact]
-        public void GetAllPerson_AddFewPersons()
+        public async Task GetAllPerson_AddFewPersons()
         {
 
-            List<PersonResponse> personresponse_from_add = AddPersonDetails();
+            List<PersonResponse> personresponse_from_add = await AddPersonDetails();
 
-            List<PersonResponse> persons_list_from_list_get = _personService.GetAllPersons();
+            List<PersonResponse> persons_list_from_list_get = await _personService.GetAllPersons();
 
             foreach (var persons_in_list in personresponse_from_add)
             {
@@ -158,11 +157,11 @@ namespace CRUDTests
         }
 
         [Fact]
-        public void GetFilteredPersons_EmptySearchText()
+        public async Task GetFilteredPersons_EmptySearchText()
         {
-            List<PersonResponse> personresponse_list_from_add = AddPersonDetails();
+            List<PersonResponse> personresponse_list_from_add = await AddPersonDetails();
 
-            List<PersonResponse> persons_list_from_search = _personService.GetFilteredPersons(nameof(Person.PersonName), "");
+            List<PersonResponse> persons_list_from_search = await _personService.GetFilteredPersons(nameof(Person.PersonName), "");
 
             //print persons_list_from_get
             _testOutputHelper.WriteLine("Actual:");
@@ -178,11 +177,11 @@ namespace CRUDTests
         }
 
         [Fact]
-        public void GetFilteredPersons_SearchByPersonName()
+        public async Task GetFilteredPersons_SearchByPersonName()
         {
-            List<PersonResponse> personresponse_list_from_add = AddPersonDetails();
+            List<PersonResponse> personresponse_list_from_add = await AddPersonDetails();
 
-            List<PersonResponse> persons_list_from_search = _personService.GetFilteredPersons(nameof(Person.PersonName), "Ra");
+            List<PersonResponse> persons_list_from_search = await _personService.GetFilteredPersons(nameof(Person.PersonName), "Ra");
 
             //print persons_list_from_get
             _testOutputHelper.WriteLine("Actual:");
@@ -204,13 +203,13 @@ namespace CRUDTests
         }
 
         [Fact]
-        public void GetSortedPerson()
+        public async Task GetSortedPerson()
         {
-            List<PersonResponse> personresponse_list_from_add = AddPersonDetails();
+            List<PersonResponse> personresponse_list_from_add = await AddPersonDetails();
 
-            List<PersonResponse> allpersons = _personService.GetAllPersons();
+            List<PersonResponse> allpersons = await _personService.GetAllPersons();
 
-            List<PersonResponse> persons_list_from_sort = _personService.GetSortedPersons(allpersons, nameof(Person.PersonName), SortOrderOptions.DESC);
+            List<PersonResponse> persons_list_from_sort = await _personService.GetSortedPersons(allpersons, nameof(Person.PersonName), SortOrderOptions.DESC);
 
             //print persons_list_from_get
             _testOutputHelper.WriteLine("Actual:");
@@ -228,31 +227,31 @@ namespace CRUDTests
         }
 
         [Fact]
-        public void UpdatePerson_PersonFullDetailsUpdation()
+        public async Task UpdatePerson_PersonFullDetailsUpdation()
         {
             CountryAddRequest country_add_request = new CountryAddRequest() { CountryName = "UK" };
-            CountryResponse country_response_from_add = _countriesService.AddCountry(country_add_request);
+            CountryResponse country_response_from_add = await _countriesService.AddCountry(country_add_request);
 
-            PersonAddRequest person_add_request = new PersonAddRequest() { PersonName = "John", CountryId = country_response_from_add.CountryID, Address = "Abc road", DateofBirth = DateTime.Parse("2000-01-01"), Email = "abc@example.com", Gender = GenderOptions.Male, ReceiveNewsLetter = true };
+            PersonAddRequest person_add_request = new PersonAddRequest() { PersonName = "John", CountryID = country_response_from_add.CountryID, Address = "Abc road", DateOfBirth = DateTime.Parse("2000-01-01"), Email = "abc@example.com", Gender = GenderOptions.Male, ReceiveNewsLetters = true };
 
-            PersonResponse person_response_from_add = _personService.AddPerson(person_add_request);
+            PersonResponse person_response_from_add = await _personService.AddPerson(person_add_request);
 
             PersonUpdateRequest personUpdateRequest = person_response_from_add.ToPersonUpdateRequest();
             personUpdateRequest.PersonName = "Virat";
             personUpdateRequest.Email = "Virat@email.com";
 
-            PersonResponse person_response_from_update = _personService.UpdatePerson(personUpdateRequest);
-            PersonResponse? person_response_from_get = _personService.GetPersonById(personUpdateRequest.PersonID);
+            PersonResponse person_response_from_update = await _personService.UpdatePerson(personUpdateRequest);
+            PersonResponse? person_response_from_get = await _personService.GetPersonById(personUpdateRequest.PersonID);
 
             Assert.Equal(person_response_from_update, person_response_from_get);
         }
 
         [Fact]
         //If you supply an invalid PersonID, it should return false
-        public void DeletePerson_InvalidPersonID()
+        public async Task DeletePerson_InvalidPersonID()
         {
             //Act
-            bool isDeleted = _personService.DeletePerson(Guid.NewGuid());
+            bool isDeleted = await _personService.DeletePerson(Guid.NewGuid());
 
             //Assert
             Assert.False(isDeleted);

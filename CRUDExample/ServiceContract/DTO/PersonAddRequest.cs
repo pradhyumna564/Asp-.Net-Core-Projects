@@ -12,14 +12,20 @@ namespace ServiceContract.DTO
 
         [Required(ErrorMessage = "Email can't be blank")]
         [EmailAddress(ErrorMessage = "Email value should be a valid email")]
+        [DataType(DataType.EmailAddress)]
         public string? Email { get; set; }
 
-        public string? PhoneNumber { get; set; }
-        public DateTime? DateofBirth { get; set; }
+        [DataType(DataType.Date)]
+        public DateTime? DateOfBirth { get; set; }
+
+        [Required(ErrorMessage = "Please select gender of the person")]
         public GenderOptions? Gender { get; set; }
+
+        [Required(ErrorMessage = "Please select a country")]
+        public Guid? CountryID { get; set; }
+
         public string? Address { get; set; }
-        public Guid CountryId { get; set; }
-        public bool ReceiveNewsLetter { get; set; }
+        public bool ReceiveNewsLetters { get; set; }
 
         public Person ToAddPersonRequest()
         {
@@ -27,12 +33,11 @@ namespace ServiceContract.DTO
             {
                 PersonName = PersonName,
                 Email = Email,
-                PhoneNumber = PhoneNumber,
-                DateOfBirth = DateofBirth,
+                DateOfBirth = DateOfBirth,
                 Gender = Gender.ToString(),
                 Address = Address,
-                CountryID = CountryId,
-                ReceiveNewsLetters = ReceiveNewsLetter,
+                CountryID = CountryID,
+                ReceiveNewsLetters = ReceiveNewsLetters,
             };
             return person;
         }
