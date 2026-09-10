@@ -13,7 +13,7 @@ namespace Entities
         public string? StockSymbol { get; set; }
         [Required]
         public string? StockName { get; set; }
-        public DateTime? DateAndTimeOfOrder { get; set; }
+        public DateTime DateAndTimeOfOrder { get; set; }
         [Range(1, 100000, ErrorMessage = "You can buy maximum of 100000 shares in single order. Minimum is 1.")]
         public uint Quantity { get; set; } = 0;
 

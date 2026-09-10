@@ -10,10 +10,16 @@ namespace Services
 {
     public class StockServices : IStockServices
     {
-        public List<Buyorder> _buyOrder = new List<Buyorder>();
-        public List<SellOrder> _sellOrder = new List<SellOrder>();
+        public List<Buyorder> _buyOrder;
+        public List<SellOrder> _sellOrder;
 
-        public BuyOrderReponse CreateBuyOrder(BuyOrderRequest? buyOrderRequest)
+        public StockServices()
+        {
+            _buyOrder = new List<Buyorder>();
+            _sellOrder = new List<SellOrder>();
+        }
+
+        public BuyOrderResponse CreateBuyOrder(BuyOrderRequest? buyOrderRequest)
         {
             if (buyOrderRequest == null)
             {
@@ -28,7 +34,7 @@ namespace Services
             return buyorder.ToBuyOrderResponse();
         }
 
-        public List<BuyOrderReponse> GetBuyOrders()
+        public List<BuyOrderResponse> GetBuyOrders()
         {
             return _buyOrder.OrderByDescending(temp => temp.DateAndTimeOfOrder).Select(temp => temp.ToBuyOrderResponse()).ToList();
         }
@@ -51,7 +57,7 @@ namespace Services
 
         public List<SellOrderResponse> GetSellOrders()
         {
-            return _sellOrder.OrderByDescending(temp => temp.DateAndTimeOfOrder).Select( temp=> temp.ToSellOrderResponse()).ToList();
+            return _sellOrder.OrderByDescending(temp => temp.DateAndTimeOfOrder).Select(temp => temp.ToSellOrderResponse()).ToList();
         }
     }
 }

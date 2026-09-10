@@ -14,7 +14,7 @@ namespace Tests
             _stocksService = new StockServices();
         }
 
-        public List<BuyOrderReponse> PrepareBuyOrderReponse_list()
+        public List<BuyOrderResponse> PrepareBuyOrderReponse_list()
         {
             BuyOrderRequest buyOrder_request_1 = new BuyOrderRequest() { StockSymbol = "MSFT", StockName = "Microsoft", Price = 1, Quantity = 1, DateAndTimeOfOrder = DateTime.Parse("2023-01-01 9:00") };
 
@@ -22,11 +22,11 @@ namespace Tests
 
             List<BuyOrderRequest> buyOrder_requests = new List<BuyOrderRequest>() { buyOrder_request_1, buyOrder_request_2 };
 
-            List<BuyOrderReponse> buyOrder_response_list_from_add = new List<BuyOrderReponse>();
+            List<BuyOrderResponse> buyOrder_response_list_from_add = new List<BuyOrderResponse>();
 
             foreach (BuyOrderRequest buyOrder_request in buyOrder_requests)
             {
-                BuyOrderReponse buyOrder_response = _stocksService.CreateBuyOrder(buyOrder_request);
+                BuyOrderResponse buyOrder_response = _stocksService.CreateBuyOrder(buyOrder_request);
                 buyOrder_response_list_from_add.Add(buyOrder_response);
             }
             return buyOrder_response_list_from_add;
@@ -213,7 +213,7 @@ namespace Tests
         public void GetAllBuyOrders_DefaultList_ToBeEmpty()
         {
             //Act
-            List<BuyOrderReponse> buyOrdersFromGet = _stocksService.GetBuyOrders();
+            List<BuyOrderResponse> buyOrdersFromGet = _stocksService.GetBuyOrders();
 
             //Assert
             Assert.Empty(buyOrdersFromGet);
@@ -222,14 +222,14 @@ namespace Tests
         [Fact]
         public void GetAllBuyOrders_WithFewBuyOrders_ToBeSuccessful()
         {
-            List<BuyOrderReponse> buyOrder_response_list_from_add = PrepareBuyOrderReponse_list();
+            List<BuyOrderResponse> buyOrder_response_list_from_add = PrepareBuyOrderReponse_list();
 
             //Act
-            List<BuyOrderReponse> buyOrders_list_from_get = _stocksService.GetBuyOrders();
+            List<BuyOrderResponse> buyOrders_list_from_get = _stocksService.GetBuyOrders();
 
 
             //Assert
-            foreach (BuyOrderReponse buyOrder_response_from_add in buyOrder_response_list_from_add)
+            foreach (BuyOrderResponse buyOrder_response_from_add in buyOrder_response_list_from_add)
             {
                 Assert.Contains(buyOrder_response_from_add, buyOrders_list_from_get);
             }

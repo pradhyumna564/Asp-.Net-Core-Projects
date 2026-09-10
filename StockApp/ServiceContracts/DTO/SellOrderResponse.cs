@@ -46,6 +46,16 @@ namespace ServiceContracts.DTO
             return StockSymbol.GetHashCode();
         }
 
+        /// <summary>
+        /// Converts the current object into string which includes the values of all properties
+        /// </summary>
+        /// <returns>A string with values of all properties of current object</returns>
+        public override string ToString()
+        {
+            return $"Sell Order ID: {SellOrderID}, Stock Symbol: {StockSymbol}, Stock Name: {StockName}, Date and Time of Sell Order: {DateAndTimeOfOrder.ToString("dd MMM yyyy hh:mm ss tt")}, Quantity: {Quantity}, Sell Price: {Price}, Trade Amount: {TradeAmount}";
+        }
+
+
     }
 
     public static class SellOrderResponseExtension

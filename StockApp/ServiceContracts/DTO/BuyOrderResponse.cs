@@ -9,13 +9,13 @@ namespace ServiceContracts.DTO
     /// <summary>
     /// DTO class which send the response of data of the stocks 
     /// </summary>
-    public class BuyOrderReponse
+    public class BuyOrderResponse
     {
         public Guid BuyOrderID { get; set; }
 
         public string? StockSymbol { get; set; }
         public string? StockName { get; set; }
-        public DateTime? DateAndTimeOfOrder { get; set; }
+        public DateTime DateAndTimeOfOrder { get; set; }
         public uint Quantity { get; set; } = 0;
         public double Price { get; set; }
         public double TradeAmount { get; set; }
@@ -28,9 +28,9 @@ namespace ServiceContracts.DTO
         public override bool Equals(object? obj)
         {
             if (obj == null) return false;
-            if (obj is not BuyOrderReponse) return false;
+            if (obj is not BuyOrderResponse) return false;
 
-            BuyOrderReponse other = (BuyOrderReponse)obj;
+            BuyOrderResponse other = (BuyOrderResponse)obj;
             return BuyOrderID == other.BuyOrderID && StockSymbol == other.StockSymbol && StockName == other.StockName && DateAndTimeOfOrder == other.DateAndTimeOfOrder && Quantity == other.Quantity && Price == other.Price;
         }
 
@@ -49,11 +49,10 @@ namespace ServiceContracts.DTO
         /// <returns>A string with values of all properties of current object</returns>
         public override string ToString()
         {
-            return $"Buy Order ID: {BuyOrderID}, Stock Symbol: {StockSymbol}, Stock Name: {StockName}, Date and Time of Buy Order: {DateAndTimeOfOrder.Value.ToString("dd MMM yyyy hh:mm ss tt")}, Quantity: {Quantity}, Buy Price: {Price}, Trade Amount: {TradeAmount}";
+            return $"Buy Order ID: {BuyOrderID}, Stock Symbol: {StockSymbol}, Stock Name: {StockName}, Date and Time of Buy Order: {DateAndTimeOfOrder.ToString("dd MMM yyyy hh:mm ss tt")}, Quantity: {Quantity}, Buy Price: {Price}, Trade Amount: {TradeAmount}";
         }
-    }
 
-    
+    }
     public static class BuyOrderReponseExtension
     {
         /// <summary>
@@ -61,9 +60,9 @@ namespace ServiceContracts.DTO
         /// </summary>
         /// <param name="buyorder">the buy order obj that needs to be converted</param>
         /// <returns></returns>
-        public static BuyOrderReponse ToBuyOrderResponse(this Buyorder buyorder)
+        public static BuyOrderResponse ToBuyOrderResponse(this Buyorder buyorder)
         {
-            return new BuyOrderReponse
+            return new BuyOrderResponse
             {
                 BuyOrderID = buyorder.BuyOrderID,
                 StockName = buyorder.StockSymbol,
@@ -71,9 +70,8 @@ namespace ServiceContracts.DTO
                 Price = buyorder.Price,
                 Quantity = buyorder.Quantity,
                 DateAndTimeOfOrder = buyorder.DateAndTimeOfOrder,
-                TradeAmount = buyorder.Price*buyorder.Quantity
+                TradeAmount = buyorder.Price * buyorder.Quantity
             };
         }
     }
-
 }

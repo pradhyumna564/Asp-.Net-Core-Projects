@@ -2,6 +2,8 @@
 const token = document.querySelector("#FinnhubToken").value;
 const socket = new WebSocket(`wss://ws.finnhub.io?token=${token}`);
 var stockSymbol = document.getElementById("StockSymbol").value; //get symbol from input hidden
+var stockName = document.getElementById("StockName").value; //get stock name from input hidden
+var price = document.getElementById("Price").value; //get price from input hidden
 
 // Connection opened. Subscribe to a symbol
 socket.addEventListener('open', function (event) {
