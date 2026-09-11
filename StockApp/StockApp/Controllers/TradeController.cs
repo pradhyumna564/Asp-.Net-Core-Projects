@@ -87,7 +87,7 @@ namespace StockApp.Controllers
                 return View("Index", stockTrade);
             }
             SellOrderResponse sellOrderResponse = _stockServices.CreateSellOrder(sellOrderRequest);
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Orders));
         }
 
         [Route("[action]")]
