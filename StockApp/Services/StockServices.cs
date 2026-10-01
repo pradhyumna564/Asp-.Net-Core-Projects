@@ -2,6 +2,7 @@
 using ServiceContracts;
 using ServiceContracts.DTO;
 using Services.Helpers;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,16 +11,14 @@ namespace Services
 {
     public class StockServices : IStockServices
     {
-        public List<Buyorder> _buyOrder;
-        public List<SellOrder> _sellOrder;
+        public readonly StockMarketDbContext _db;
 
-        public StockServices()
+        public StockServices(StockMarketDbContext stockMarketDbContext)
         {
-            _buyOrder = new List<Buyorder>();
-            _sellOrder = new List<SellOrder>();
+            _db = stockMarketDbContext;
         }
 
-        public BuyOrderResponse CreateBuyOrder(BuyOrderRequest? buyOrderRequest)
+        public async Task<BuyOrderResponse> CreateBuyOrder(BuyOrderRequest? buyOrderRequest)
         {
             if (buyOrderRequest == null)
             {
@@ -29,17 +28,20 @@ namespace Services
             buyorder.BuyOrderID = new Guid();
             ValidationHelper.ModelValidation(buyorder);
 
-            _buyOrder.Add(buyorder);
+            _db.BuyOrders.Add(buyorder);
+            await _db.SaveChangesAsync();
 
             return buyorder.ToBuyOrderResponse();
         }
 
-        public List<BuyOrderResponse> GetBuyOrders()
+        public async Task<List<BuyOrderResponse>> GetBuyOrders()
         {
-            return _buyOrder.OrderByDescending(temp => temp.DateAndTimeOfOrder).Select(temp => temp.ToBuyOrderResponse()).ToList();
+            List<Buyorder> buyOrder = await _db.BuyOrders.OrderByDescending(temp => temp.DateAndTimeOfOrder).ToListAsync();
+
+            return buyOrder.Select(temp=>temp.ToBuyOrderResponse()).ToList();
         }
 
-        public SellOrderResponse CreateSellOrder(SellOrderRequest? sellOrderRequest)
+        public async Task<SellOrderResponse> CreateSellOrder(SellOrderRequest? sellOrderRequest)
         {
             if (sellOrderRequest == null)
             {
@@ -50,14 +52,16 @@ namespace Services
 
             SellOrder sellorder = sellOrderRequest.ToSellOrder();
             sellorder.SellOrderID = new Guid();
-            _sellOrder.Add(sellorder);
+
+            _db.SellOrders.Add(sellorder);
+            await _db.SaveChangesAsync();
 
             return sellorder.ToSellOrderResponse();
         }
 
-        public List<SellOrderResponse> GetSellOrders()
+        public async Task<List<SellOrderResponse>> GetSellOrders()
         {
-            return _sellOrder.OrderByDescending(temp => temp.DateAndTimeOfOrder).Select(temp => temp.ToSellOrderResponse()).ToList();
+            return await _db.SellOrders.OrderByDescending(temp => temp.DateAndTimeOfOrder).Select(temp => temp.ToSellOrderResponse()).ToListAsync();
         }
     }
 }

@@ -1,9 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
-using StockApp.Models;
+using Rotativa.AspNetCore;
 using ServiceContracts;
-using Services;
 using ServiceContracts.DTO;
+using Services;
+using StockApp.Models;
 
 namespace StockApp.Controllers
 {
@@ -70,7 +71,7 @@ namespace StockApp.Controllers
                 StockTrade stockTrade = new StockTrade() { StockName = buyOrderRequest.StockName, Quantity = buyOrderRequest.Quantity, StockSymbol = buyOrderRequest.StockSymbol };
                 return View("Index", stockTrade);
             }
-            BuyOrderResponse buyOrderResponse = _stockServices.CreateBuyOrder(buyOrderRequest);
+            BuyOrderResponse buyOrderResponse = await _stockServices.CreateBuyOrder(buyOrderRequest);
             return RedirectToAction(nameof(Orders));
         }
 
@@ -86,20 +87,34 @@ namespace StockApp.Controllers
                 StockTrade stockTrade = new StockTrade() { StockName = sellOrderRequest.StockName, Quantity = sellOrderRequest.Quantity, StockSymbol = sellOrderRequest.StockSymbol };
                 return View("Index", stockTrade);
             }
-            SellOrderResponse sellOrderResponse = _stockServices.CreateSellOrder(sellOrderRequest);
+            SellOrderResponse sellOrderResponse = await _stockServices.CreateSellOrder(sellOrderRequest);
             return RedirectToAction(nameof(Orders));
         }
 
         [Route("[action]")]
         public async Task<IActionResult> Orders()
         {
-            List<BuyOrderResponse> buyOrders = _stockServices.GetBuyOrders();
-            List<SellOrderResponse> sellOrders = _stockServices.GetSellOrders();
+            List<BuyOrderResponse> buyOrders = await _stockServices.GetBuyOrders();
+            List<SellOrderResponse> sellOrders = await _stockServices.GetSellOrders();
 
             Orders stockOrders = new Orders() { BuyOrders = buyOrders, SellOrders = sellOrders };
 
             ViewBag.TradingOptions = _tradingOptions;
             return View(stockOrders);
+        }
+
+        [Route("[action]")]
+        public async Task<IActionResult> OrdersPDF()
+        {
+            List<BuyOrderResponse> buyOrders = await _stockServices.GetBuyOrders();
+            List<SellOrderResponse> sellOrders = await _stockServices.GetSellOrders();
+
+            return new ViewAsPdf("TradePDF", new { BuyOrders = buyOrders, SellOrders = sellOrders })
+            {
+                FileName = "Trade.pdf",
+                PageSize = Rotativa.AspNetCore.Options.Size.A4,
+                PageOrientation = Rotativa.AspNetCore.Options.Orientation.Landscape
+            };
         }
     }
 }

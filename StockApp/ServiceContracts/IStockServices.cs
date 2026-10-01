@@ -7,9 +7,9 @@ namespace ServiceContracts
 {
     public interface IStockServices
     {
-        public BuyOrderResponse CreateBuyOrder(BuyOrderRequest? buyOrderRequest);
-        public List<BuyOrderResponse> GetBuyOrders();
-        public SellOrderResponse CreateSellOrder(SellOrderRequest? sellOrderRequest);
-        public List<SellOrderResponse> GetSellOrders();
+        public Task<BuyOrderResponse> CreateBuyOrder(BuyOrderRequest? buyOrderRequest);
+        public Task<List<BuyOrderResponse>> GetBuyOrders();
+        public Task<SellOrderResponse> CreateSellOrder(SellOrderRequest? sellOrderRequest);
+        public Task<List<SellOrderResponse>> GetSellOrders();
     }
 }

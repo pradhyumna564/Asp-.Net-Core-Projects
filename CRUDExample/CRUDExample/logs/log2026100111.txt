@@ -1,0 +1,88 @@
+2026-10-01 11:51:33.884 +05:30 [INF] User profile is available. Using 'C:\Users\Pdeshpande\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-01 11:51:34.051 +05:30 [INF] Now listening on: http://localhost:5203
+2026-10-01 11:51:34.074 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-01 11:51:34.075 +05:30 [INF] Hosting environment: Development
+2026-10-01 11:51:34.077 +05:30 [INF] Content root path: C:\Users\Pdeshpande\Documents\GitHub\Asp-.Net-Core-Projects\CRUDExample\CRUDExample
+2026-10-01 11:51:34.737 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/ - null null
+2026-10-01 11:51:34.926 +05:30 [INF] Executing endpoint 'CRUDExample.Controllers.PersonsController.Index (CRUDExample)'
+2026-10-01 11:51:34.974 +05:30 [INF] Route matched with {action = "Index", controller = "Persons"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.String, System.String, ServiceContract.Enums.SortOrderOptions) on controller CRUDExample.Controllers.PersonsController (CRUDExample).
+2026-10-01 11:51:35.165 +05:30 [INF] Filtering persons by  with search string ''.
+2026-10-01 11:51:36.921 +05:30 [INF] Executed DbCommand (45ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[PersonID], [p].[Address], [p].[CountryID], [p].[DateOfBirth], [p].[Email], [p].[Gender], [p].[PersonName], [p].[ReceiveNewsLetters], [p].[TaxIdentificationNumber], [c].[CountryID], [c].[CountryName]
+FROM [Persons] AS [p]
+LEFT JOIN [Countries] AS [c] ON [p].[CountryID] = [c].[CountryID]
+2026-10-01 11:51:37.035 +05:30 [INF] Executing ViewResult, running view Index.
+2026-10-01 11:51:37.232 +05:30 [INF] Executed ViewResult - view Index executed in 196.1703ms.
+2026-10-01 11:51:37.239 +05:30 [INF] Executed action CRUDExample.Controllers.PersonsController.Index (CRUDExample) in 2258.02ms
+2026-10-01 11:51:37.243 +05:30 [INF] Executed endpoint 'CRUDExample.Controllers.PersonsController.Index (CRUDExample)'
+2026-10-01 11:51:37.249 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-01 11:51:37.249 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/_vs/browserLink - null null
+2026-10-01 11:51:37.262 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/ - 200 null text/html; charset=utf-8 2538.7583ms
+2026-10-01 11:51:37.262 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/_framework/aspnetcore-browser-refresh.js - 200 14927 application/javascript; charset=utf-8 13.8544ms
+2026-10-01 11:51:37.300 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/_vs/browserLink - 200 null text/javascript; charset=UTF-8 51.3689ms
+2026-10-01 11:51:41.726 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/controller/Create - null null
+2026-10-01 11:51:41.735 +05:30 [INF] Executing endpoint 'CRUDExample.Controllers.PersonsController.Create (CRUDExample)'
+2026-10-01 11:51:41.745 +05:30 [INF] Route matched with {action = "Create", controller = "Persons"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create() on controller CRUDExample.Controllers.PersonsController (CRUDExample).
+2026-10-01 11:51:41.763 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CountryID], [c].[CountryName]
+FROM [Countries] AS [c]
+2026-10-01 11:51:41.771 +05:30 [INF] Executing ViewResult, running view Create.
+2026-10-01 11:51:41.845 +05:30 [INF] Executed ViewResult - view Create executed in 74.3214ms.
+2026-10-01 11:51:41.847 +05:30 [INF] Executed action CRUDExample.Controllers.PersonsController.Create (CRUDExample) in 99.3123ms
+2026-10-01 11:51:41.849 +05:30 [INF] Executed endpoint 'CRUDExample.Controllers.PersonsController.Create (CRUDExample)'
+2026-10-01 11:51:41.851 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/controller/Create - 200 null text/html; charset=utf-8 124.9149ms
+2026-10-01 11:51:41.879 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-01 11:51:41.880 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/_vs/browserLink - null null
+2026-10-01 11:51:41.886 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/_framework/aspnetcore-browser-refresh.js - 200 14927 application/javascript; charset=utf-8 6.883ms
+2026-10-01 11:51:41.894 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/jquery.validate.unobtrusive.min.js - null null
+2026-10-01 11:51:41.899 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/_vs/browserLink - 200 null text/javascript; charset=UTF-8 18.7922ms
+2026-10-01 11:51:41.900 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/jquery.validate.unobtrusive.min.js - 404 0 null 6.4875ms
+2026-10-01 11:51:41.910 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5203/jquery.validate.unobtrusive.min.js, Response status code: 404
+2026-10-01 11:52:20.630 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5203/controller/Create - application/x-www-form-urlencoded 409
+2026-10-01 11:52:20.637 +05:30 [INF] Executing endpoint 'CRUDExample.Controllers.PersonsController.Create (CRUDExample)'
+2026-10-01 11:52:20.647 +05:30 [INF] Route matched with {action = "Create", controller = "Persons"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(ServiceContract.DTO.PersonAddRequest) on controller CRUDExample.Controllers.PersonsController (CRUDExample).
+2026-10-01 11:52:20.837 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 100), @p2='?' (DbType = Guid), @p3='?' (Size = 50) (DbType = DateTime2), @p4='?' (Size = 50), @p5='?' (Size = 50), @p6='?' (Size = 50), @p7='?' (DbType = Boolean)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Persons] ([PersonID], [Address], [CountryID], [DateOfBirth], [Email], [Gender], [PersonName], [ReceiveNewsLetters])
+OUTPUT INSERTED.[TaxIdentificationNumber]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-10-01 11:52:20.854 +05:30 [INF] Person with ID Sham Singha added successfully.
+2026-10-01 11:52:20.857 +05:30 [INF] Executing RedirectResult, redirecting to /controller/Index.
+2026-10-01 11:52:20.858 +05:30 [INF] Executed action CRUDExample.Controllers.PersonsController.Create (CRUDExample) in 208.3791ms
+2026-10-01 11:52:20.859 +05:30 [INF] Executed endpoint 'CRUDExample.Controllers.PersonsController.Create (CRUDExample)'
+2026-10-01 11:52:20.860 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5203/controller/Create - 302 null null 230.0688ms
+2026-10-01 11:52:20.863 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/controller/Index - null null
+2026-10-01 11:52:20.867 +05:30 [INF] Executing endpoint 'CRUDExample.Controllers.PersonsController.Index (CRUDExample)'
+2026-10-01 11:52:20.873 +05:30 [INF] Route matched with {action = "Index", controller = "Persons"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.String, System.String, ServiceContract.Enums.SortOrderOptions) on controller CRUDExample.Controllers.PersonsController (CRUDExample).
+2026-10-01 11:52:20.876 +05:30 [INF] Filtering persons by  with search string ''.
+2026-10-01 11:52:20.882 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[PersonID], [p].[Address], [p].[CountryID], [p].[DateOfBirth], [p].[Email], [p].[Gender], [p].[PersonName], [p].[ReceiveNewsLetters], [p].[TaxIdentificationNumber], [c].[CountryID], [c].[CountryName]
+FROM [Persons] AS [p]
+LEFT JOIN [Countries] AS [c] ON [p].[CountryID] = [c].[CountryID]
+2026-10-01 11:52:20.884 +05:30 [INF] Executing ViewResult, running view Index.
+2026-10-01 11:52:20.887 +05:30 [INF] Executed ViewResult - view Index executed in 3.0499ms.
+2026-10-01 11:52:20.889 +05:30 [INF] Executed action CRUDExample.Controllers.PersonsController.Index (CRUDExample) in 13.5305ms
+2026-10-01 11:52:20.890 +05:30 [INF] Executed endpoint 'CRUDExample.Controllers.PersonsController.Index (CRUDExample)'
+2026-10-01 11:52:20.892 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/controller/Index - 200 null text/html; charset=utf-8 28.5244ms
+2026-10-01 11:52:20.910 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/_vs/browserLink - null null
+2026-10-01 11:52:20.911 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-01 11:52:20.917 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/_framework/aspnetcore-browser-refresh.js - 200 14927 application/javascript; charset=utf-8 6.7872ms
+2026-10-01 11:52:20.920 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/_vs/browserLink - 200 null text/javascript; charset=UTF-8 10.2803ms
+2026-10-01 11:53:05.043 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/controller/Index?searchBy=PersonName&searchString=sin - null null
+2026-10-01 11:53:05.048 +05:30 [INF] Executing endpoint 'CRUDExample.Controllers.PersonsController.Index (CRUDExample)'
+2026-10-01 11:53:05.050 +05:30 [INF] Route matched with {action = "Index", controller = "Persons"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.String, System.String, ServiceContract.Enums.SortOrderOptions) on controller CRUDExample.Controllers.PersonsController (CRUDExample).
+2026-10-01 11:53:05.057 +05:30 [INF] Filtering persons by PersonName with search string 'sin'.
+2026-10-01 11:53:05.063 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[PersonID], [p].[Address], [p].[CountryID], [p].[DateOfBirth], [p].[Email], [p].[Gender], [p].[PersonName], [p].[ReceiveNewsLetters], [p].[TaxIdentificationNumber], [c].[CountryID], [c].[CountryName]
+FROM [Persons] AS [p]
+LEFT JOIN [Countries] AS [c] ON [p].[CountryID] = [c].[CountryID]
+2026-10-01 11:53:05.070 +05:30 [INF] Executing ViewResult, running view Index.
+2026-10-01 11:53:05.075 +05:30 [INF] Executed ViewResult - view Index executed in 5.6761ms.
+2026-10-01 11:53:05.078 +05:30 [INF] Executed action CRUDExample.Controllers.PersonsController.Index (CRUDExample) in 24.875ms
+2026-10-01 11:53:05.080 +05:30 [INF] Executed endpoint 'CRUDExample.Controllers.PersonsController.Index (CRUDExample)'
+2026-10-01 11:53:05.082 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/controller/Index?searchBy=PersonName&searchString=sin - 200 null text/html; charset=utf-8 38.2181ms
+2026-10-01 11:53:05.101 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/_vs/browserLink - null null
+2026-10-01 11:53:05.102 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5203/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-01 11:53:05.109 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/_framework/aspnetcore-browser-refresh.js - 200 14927 application/javascript; charset=utf-8 6.9716ms
+2026-10-01 11:53:05.110 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5203/_vs/browserLink - 200 null text/javascript; charset=UTF-8 8.7415ms

@@ -1,9 +1,12 @@
-﻿using ServiceContract;
+﻿using Entities;
+using Microsoft.EntityFrameworkCore;
+using RepositaryContracts;
+using ServiceContract;
+using Repositaries;
 using ServiceContract.DTO;
 using Services;
 using Xunit;
-using Entities;
-using Microsoft.EntityFrameworkCore;
+using Reppositary;
 
 namespace CRUDTests
 {
@@ -13,7 +16,9 @@ namespace CRUDTests
 
         public CountriesServiceTests()
         {
-            _countriesService = new CountriesService(new PersonsDbContext(new DbContextOptionsBuilder<PersonsDbContext>().Options));
+            var dbContext = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>().Options);
+            ICountriesRepositary repository = new CountriesRepositary(dbContext);  // Create repository first
+            _countriesService = new CountriesService(repository);  // Pass repository to service
         }
 
         [Fact]

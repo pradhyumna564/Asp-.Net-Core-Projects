@@ -1,29 +1,28 @@
 ﻿using CsvHelper;
 using Entities;
-using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
+using RepositaryContracts;
 using ServiceContract;
 using ServiceContract.DTO;
 using ServiceContract.Enums;
 using Services.Helper;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Globalization;
-using System.Xml;
+using Microsoft.Extensions.Logging;
 
 namespace Services
 {
     public class PersonService : IPersonService
     {
-        private readonly PersonsDbContext _db;
+        private readonly IPersonRepositary _personRepositary;
         private readonly ICountriesService _countriesService;
+        private readonly ILogger<PersonService> _logger;
 
         //constructor
-        public PersonService(PersonsDbContext personsDbContext, ICountriesService countriesService)
+        public PersonService(IPersonRepositary personRepositary, ICountriesService countriesService, ILogger<PersonService> logger)
         {
-            _db = personsDbContext;
+            _personRepositary = personRepositary;
             _countriesService = countriesService;
+            _logger = logger;
         }
 
         //private async Task<PersonResponse> ConvertPersonToPersonResponse(Person person)
@@ -41,10 +40,8 @@ namespace Services
 
             Person person = personAddRequest.ToAddPersonRequest();
             person.PersonID = Guid.NewGuid();
-            _db.sp_InsertPerson(person);
-            //_db.Persons.Add(person);
-            //_db.SaveChanges();
-
+            await _personRepositary.AddPerson(person);
+            _logger.LogInformation($"Person with ID {person.PersonName} added successfully.");
             return person.ToPersonResponse();
         }
 
@@ -53,7 +50,7 @@ namespace Services
             //SELECT * from Persons
             /*return _db.Persons.ToList()
               .Select(temp => ConvertPersonToPersonResponse(temp)).ToList();*/
-            var person = await _db.Persons.Include("Country").ToListAsync();
+            var person = await _personRepositary.GetAllPersons();
             return person.Select(temp => temp.ToPersonResponse()).ToList();
         }
 
@@ -61,7 +58,7 @@ namespace Services
         {
             if (personId == null) throw new ArgumentNullException(nameof(personId));
 
-            Person? person = await _db.Persons.Include("Country").FirstOrDefaultAsync(person => person.PersonID == personId);
+            Person? person = await _personRepositary.GetPersonByPersonID(personId);
 
             if (person == null) return null;
             return person.ToPersonResponse();
@@ -69,6 +66,7 @@ namespace Services
 
         public async Task<List<PersonResponse>> GetFilteredPersons(string searchBy, string? searchString)
         {
+            _logger.LogInformation($"Filtering persons by {searchBy} with search string '{searchString}'.");
             List<PersonResponse> allPersons = await GetAllPersons();
             List<PersonResponse> matchingPersons = allPersons;
 
@@ -174,7 +172,7 @@ namespace Services
                 throw new ArgumentException(nameof(Person));
             }
 
-            Person? matchingPerson = _db.Persons.FirstOrDefault(temp => temp.PersonID == personUpdateRequest.PersonID);
+            Person? matchingPerson = await _personRepositary.GetPersonByPersonID(personUpdateRequest.PersonID);
 
             if (matchingPerson == null)
             {
@@ -189,8 +187,6 @@ namespace Services
             matchingPerson.CountryID = personUpdateRequest.CountryID;
             matchingPerson.DateOfBirth = personUpdateRequest.DateOfBirth;
 
-            await _db.SaveChangesAsync();
-
             return matchingPerson.ToPersonResponse();
         }
 
@@ -199,13 +195,12 @@ namespace Services
             if (personID == null)
                 throw new ArgumentNullException(nameof(Person));
 
-            Person? person = _db.Persons.FirstOrDefault(temp => temp.PersonID == personID);
+            Person? person = await _personRepositary.GetPersonByPersonID(personID);
 
             if (person == null)
                 return false;
 
-            _db.Persons.Remove(_db.Persons.First(temp => temp.PersonID == personID));
-            _db.SaveChanges();
+            await _personRepositary.DeletePersonByPersonID(personID.Value);
 
             return true;
         }
@@ -216,15 +211,32 @@ namespace Services
             StreamWriter streamWriter = new StreamWriter(memoryStream);
             CsvWriter csvWriter = new CsvWriter(streamWriter, CultureInfo.InvariantCulture, leaveOpen: true);
 
-            csvWriter.WriteHeader<PersonResponse>(); //PersonID,PersonName,...
+            //PersonName,Email,DateOfBirth,Age,Gender,Country,Address,ReceiveNewsLetters
+            csvWriter.WriteField(nameof(PersonResponse.PersonName));
+            csvWriter.WriteField(nameof(PersonResponse.Email));
+            csvWriter.WriteField(nameof(PersonResponse.DateOfBirth));
+            csvWriter.WriteField(nameof(PersonResponse.Age));
+            csvWriter.WriteField(nameof(PersonResponse.Country));
+            csvWriter.WriteField(nameof(PersonResponse.Address));
+            csvWriter.WriteField(nameof(PersonResponse.ReceiveNewsLetters));
             csvWriter.NextRecord();
 
-            List<PersonResponse> persons = _db.Persons
-              .Include("Country")
-              .Select(temp => temp.ToPersonResponse()).ToList();
-
-            await csvWriter.WriteRecordsAsync(persons);
-            //1,abc,....
+            List<PersonResponse> persons = await GetAllPersons();
+            foreach (PersonResponse person in persons)
+            {
+                csvWriter.WriteField(person.PersonName);
+                csvWriter.WriteField(person.Email);
+                if (person.DateOfBirth.HasValue)
+                    csvWriter.WriteField(person.DateOfBirth.Value.ToString("yyyy-MM-dd"));
+                else
+                    csvWriter.WriteField("");
+                csvWriter.WriteField(person.Age);
+                csvWriter.WriteField(person.Country);
+                csvWriter.WriteField(person.Address);
+                csvWriter.WriteField(person.ReceiveNewsLetters);
+                csvWriter.NextRecord();
+                csvWriter.Flush();
+            }
 
             memoryStream.Position = 0;
             return memoryStream;
@@ -253,9 +265,7 @@ namespace Services
                 }
 
                 int row = 2;
-                List<PersonResponse> persons = _db.Persons
-                  .Include("Country").Select(temp => temp.ToPersonResponse())
-                  .ToList();
+                List<PersonResponse> persons = await GetAllPersons();
                 foreach (PersonResponse person in persons)
                 {
                     workSheet.Cells[row, 1].Value = person.PersonName;

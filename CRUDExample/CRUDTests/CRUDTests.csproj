@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Entities\Entities.csproj" />
+    <ProjectReference Include="..\RepositaryContracts\RepositaryContracts.csproj" />
+    <ProjectReference Include="..\Reppositary\Repositaries.csproj" />
     <ProjectReference Include="..\ServiceContract\ServiceContract.csproj" />
     <ProjectReference Include="..\Services\Services.csproj" />
   </ItemGroup>

@@ -7,7 +7,7 @@ using System.Text;
 
 namespace ServiceContracts.DTO
 {
-    public class SellOrderResponse
+    public class SellOrderResponse : IOrderResponse
     {
         public Guid SellOrderID { get; set; }
 
@@ -21,7 +21,9 @@ namespace ServiceContracts.DTO
         public uint Quantity {  get; set; }
 
         public double Price { get; set; }
-        public double TradeAmount;
+
+        public OrderType TypeOfOrder => OrderType.SellOrder;
+        public double TradeAmount { get; set; }
 
         /// <summary>
         /// Checks if the current object and other (parameter) object values match

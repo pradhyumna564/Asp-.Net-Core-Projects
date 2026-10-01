@@ -1,6 +1,8 @@
 <Solution>
   <Project Path="../CRUDTests/CRUDTests.csproj" />
   <Project Path="../Entities/Entities.csproj" />
+  <Project Path="../RepositaryContracts/RepositaryContracts.csproj" Id="812d8ccd-6769-4435-8acc-fbd7e3aa2473" />
+  <Project Path="../Reppositary/Repositaries.csproj" Id="3d8beda8-296a-46eb-86f3-b8cbdca4b045" />
   <Project Path="../ServiceContract/ServiceContract.csproj" />
   <Project Path="../Services/Services.csproj" />
   <Project Path="CRUDExample.csproj" />

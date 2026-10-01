@@ -1,13 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using Entities;
+﻿using Entities;
+using Microsoft.EntityFrameworkCore;
+using Repositaries;
+using RepositaryContracts;
+using Reppositary;
 using ServiceContract;
 using ServiceContract.DTO;
 using ServiceContract.Enums;
 using Services;
+using System;
+using System.Collections.Generic;
 using Xunit;
 using Xunit.Abstractions;
-using Microsoft.EntityFrameworkCore;
 
 namespace CRUDTests
 {
@@ -19,8 +22,12 @@ namespace CRUDTests
 
         public PersonServiceTests(ITestOutputHelper testOutputHelper)
         {
-            _countriesService = new CountriesService(new PersonsDbContext(new DbContextOptionsBuilder<PersonsDbContext>().Options));
-            _personService = new PersonService(new PersonsDbContext(new DbContextOptionsBuilder<PersonsDbContext>().Options), _countriesService);
+            var dbContext = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>().Options);
+            ICountriesRepositary repository = new CountriesRepositary(dbContext);  // Create repository first
+            _countriesService = new CountriesService(repository);  // Pass repository to service
+
+            IPersonRepositary personRepository = new PersonRepositary(dbContext);
+            _personService = new PersonService(personRepository, _countriesService);
             _testOutputHelper = testOutputHelper;
         }
 

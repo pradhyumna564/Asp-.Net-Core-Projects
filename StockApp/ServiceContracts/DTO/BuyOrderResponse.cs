@@ -9,7 +9,7 @@ namespace ServiceContracts.DTO
     /// <summary>
     /// DTO class which send the response of data of the stocks 
     /// </summary>
-    public class BuyOrderResponse
+    public class BuyOrderResponse : IOrderResponse
     {
         public Guid BuyOrderID { get; set; }
 
@@ -19,6 +19,7 @@ namespace ServiceContracts.DTO
         public uint Quantity { get; set; } = 0;
         public double Price { get; set; }
         public double TradeAmount { get; set; }
+        public OrderType TypeOfOrder => OrderType.BuyOrder;
 
         /// <summary>
         /// Checks if the current object and other (parameter) object values match
