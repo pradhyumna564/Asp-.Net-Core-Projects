@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="../SportsStore.Core/SportsStore.Core.csproj" Id="89b336eb-a118-446f-ad38-cc569b4b229d" />
+    <Project Path="../SportsStore.Infrastructure/SportsStore.Infrastructure.csproj" Id="5bb02541-5bf4-4f69-ac1a-389662b72a1b" />
+    <Project Path="SportsStore.API.csproj" />
+  </Folder>
+</Solution>

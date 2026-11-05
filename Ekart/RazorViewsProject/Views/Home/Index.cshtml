@@ -1,0 +1,32 @@
+﻿@using RazorViewsProject.Models;
+@{
+    string apptitle = "WeatherApp";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@apptitle</title>
+    <meta charset="utf-8" />
+    <link href="~/StyleSheet.css" rel="stylesheet"/>
+</head>
+
+<body>       
+    <div class=" page-content">
+        <h1>Weather</h1>
+        @{
+            List<CityWeather>? cityWeathers = (List<CityWeather>?)ViewData["CityWeather"];
+        }
+        @foreach (CityWeather city in cityWeathers)
+        {
+            <div class="flex-borderless">
+            <div class="w-50">
+                <h2>@city.CityName</h2>
+                    <h4 class="text-grey">@Model.DateAndTime.ToString("dd MMM yyyy")</h4>
+                    <h4 class="text-grey">@Model.DateAndTime.ToString("hh:mm tt")</h4>
+            </div>
+            </div>
+        }
+    </div>
+
+</body>
+</html>
