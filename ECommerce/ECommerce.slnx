@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SportsStore.API/SportsStore.API.csproj" />
+  <Project Path="SportsStore.Core/SportsStore.Core.csproj" Id="32afae8e-ae42-4eaf-93c1-239c472f6557" />
+  <Project Path="SportsStore.Infrastructure/SportsStore.Infrastructure.csproj" Id="8b5a52d2-8954-4527-a7b2-881bdf53579e" />
+</Solution>
