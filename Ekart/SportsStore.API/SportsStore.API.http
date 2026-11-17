@@ -1,6 +1,0 @@
-@SportsStore.API_HostAddress = http://localhost:5258
-
-GET {{SportsStore.API_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
