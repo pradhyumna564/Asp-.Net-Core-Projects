@@ -1,0 +1,246 @@
+[
+  {
+    "Name": "Nike Air Zoom Runner",
+    "Description": "Responsive cushioning road running shoe for daily training",
+    "Price": 8995.00,
+    "PictureUrl": "images/products/shoe-nike-1.png",
+    "ProductTypeId": 1,
+    "ProductBrandId": 1
+  },
+  {
+    "Name": "Nike Revolution Lite",
+    "Description": "Lightweight entry-level running shoe with breathable mesh upper",
+    "Price": 3695.00,
+    "PictureUrl": "images/products/shoe-nike-2.png",
+    "ProductTypeId": 1,
+    "ProductBrandId": 1
+  },
+  {
+    "Name": "Adidas Ultra Boost Run",
+    "Description": "Energy-return foam midsole for long distance comfort",
+    "Price": 12999.00,
+    "PictureUrl": "images/products/shoe-adidas-1.png",
+    "ProductTypeId": 1,
+    "ProductBrandId": 2
+  },
+  {
+    "Name": "Adidas Duramo Speed",
+    "Description": "Durable everyday running shoe with grippy rubber outsole",
+    "Price": 4599.00,
+    "PictureUrl": "images/products/shoe-adidas-2.png",
+    "ProductTypeId": 1,
+    "ProductBrandId": 2
+  },
+  {
+    "Name": "New Balance Fresh Foam 880",
+    "Description": "Plush neutral running shoe for high-mileage runners",
+    "Price": 11999.00,
+    "PictureUrl": "images/products/shoe-nb-1.png",
+    "ProductTypeId": 1,
+    "ProductBrandId": 5
+  },
+  {
+    "Name": "HRX Stride Runner",
+    "Description": "Budget-friendly running shoe with cushioned insole",
+    "Price": 2499.00,
+    "PictureUrl": "images/products/shoe-hrx-1.png",
+    "ProductTypeId": 1,
+    "ProductBrandId": 4
+  },
+
+  {
+    "Name": "Yonex Astrox Pro",
+    "Description": "Head-heavy badminton racket built for powerful smashes",
+    "Price": 14990.00,
+    "PictureUrl": "images/products/racket-yonex-1.png",
+    "ProductTypeId": 2,
+    "ProductBrandId": 3
+  },
+  {
+    "Name": "Yonex Nanoflare Speed",
+    "Description": "Head-light badminton racket for fast drives and defence",
+    "Price": 9990.00,
+    "PictureUrl": "images/products/racket-yonex-2.png",
+    "ProductTypeId": 2,
+    "ProductBrandId": 3
+  },
+  {
+    "Name": "Yonex Arcsaber Control",
+    "Description": "Even-balance racket offering precision and control",
+    "Price": 11490.00,
+    "PictureUrl": "images/products/racket-yonex-3.png",
+    "ProductTypeId": 2,
+    "ProductBrandId": 3
+  },
+  {
+    "Name": "Yonex Ezone Tennis 100",
+    "Description": "Tennis racket with large sweet spot for all-court play",
+    "Price": 17990.00,
+    "PictureUrl": "images/products/racket-yonex-4.png",
+    "ProductTypeId": 2,
+    "ProductBrandId": 3
+  },
+  {
+    "Name": "Yonex Muscle Power Starter",
+    "Description": "Aluminium beginner badminton racket, pre-strung",
+    "Price": 1490.00,
+    "PictureUrl": "images/products/racket-yonex-5.png",
+    "ProductTypeId": 2,
+    "ProductBrandId": 3
+  },
+  {
+    "Name": "HRX Smash Lite Racket",
+    "Description": "Lightweight graphite racket for recreational players",
+    "Price": 1999.00,
+    "PictureUrl": "images/products/racket-hrx-1.png",
+    "ProductTypeId": 2,
+    "ProductBrandId": 4
+  },
+
+  {
+    "Name": "Nike Dri-FIT Training Tee",
+    "Description": "Sweat-wicking training t-shirt with relaxed fit",
+    "Price": 1795.00,
+    "PictureUrl": "images/products/wear-nike-1.png",
+    "ProductTypeId": 3,
+    "ProductBrandId": 1
+  },
+  {
+    "Name": "Nike Running Shorts",
+    "Description": "Lightweight running shorts with inner brief and zip pocket",
+    "Price": 2295.00,
+    "PictureUrl": "images/products/wear-nike-2.png",
+    "ProductTypeId": 3,
+    "ProductBrandId": 1
+  },
+  {
+    "Name": "Adidas Essentials Track Jacket",
+    "Description": "Classic three-stripe track jacket in recycled polyester",
+    "Price": 4299.00,
+    "PictureUrl": "images/products/wear-adidas-1.png",
+    "ProductTypeId": 3,
+    "ProductBrandId": 2
+  },
+  {
+    "Name": "Adidas Training Joggers",
+    "Description": "Tapered joggers with elastic cuffs for gym and travel",
+    "Price": 3299.00,
+    "PictureUrl": "images/products/wear-adidas-2.png",
+    "ProductTypeId": 3,
+    "ProductBrandId": 2
+  },
+  {
+    "Name": "HRX Rapid-Dry Tee",
+    "Description": "Quick-dry workout t-shirt for everyday training",
+    "Price": 699.00,
+    "PictureUrl": "images/products/wear-hrx-1.png",
+    "ProductTypeId": 3,
+    "ProductBrandId": 4
+  },
+  {
+    "Name": "Yonex Tournament Polo",
+    "Description": "Breathable polo designed for badminton and tennis",
+    "Price": 1599.00,
+    "PictureUrl": "images/products/wear-yonex-1.png",
+    "ProductTypeId": 3,
+    "ProductBrandId": 3
+  },
+
+  {
+    "Name": "New Balance TC 860 English Willow",
+    "Description": "Grade 2 English willow bat with large edges",
+    "Price": 18999.00,
+    "PictureUrl": "images/products/bat-nb-1.png",
+    "ProductTypeId": 4,
+    "ProductBrandId": 5
+  },
+  {
+    "Name": "New Balance DC 580 Kashmir Willow",
+    "Description": "Kashmir willow bat ideal for club and practice matches",
+    "Price": 3999.00,
+    "PictureUrl": "images/products/bat-nb-2.png",
+    "ProductTypeId": 4,
+    "ProductBrandId": 5
+  },
+  {
+    "Name": "Adidas Pellara Elite Bat",
+    "Description": "Premium English willow bat with mid-to-low sweet spot",
+    "Price": 24999.00,
+    "PictureUrl": "images/products/bat-adidas-1.png",
+    "ProductTypeId": 4,
+    "ProductBrandId": 2
+  },
+  {
+    "Name": "Adidas Incurza Club Bat",
+    "Description": "Balanced Kashmir willow bat for intermediate players",
+    "Price": 5499.00,
+    "PictureUrl": "images/products/bat-adidas-2.png",
+    "ProductTypeId": 4,
+    "ProductBrandId": 2
+  },
+  {
+    "Name": "HRX Power Hitter Bat",
+    "Description": "Tennis-ball cricket bat for street and box cricket",
+    "Price": 1299.00,
+    "PictureUrl": "images/products/bat-hrx-1.png",
+    "ProductTypeId": 4,
+    "ProductBrandId": 4
+  },
+  {
+    "Name": "New Balance Junior Willow Bat",
+    "Description": "Lightweight size 5 bat for young cricketers",
+    "Price": 2799.00,
+    "PictureUrl": "images/products/bat-nb-3.png",
+    "ProductTypeId": 4,
+    "ProductBrandId": 5
+  },
+
+  {
+    "Name": "New Balance TC Batting Gloves",
+    "Description": "Premium batting gloves with split-finger protection",
+    "Price": 3499.00,
+    "PictureUrl": "images/products/gloves-nb-1.png",
+    "ProductTypeId": 5,
+    "ProductBrandId": 5
+  },
+  {
+    "Name": "Adidas Pellara Batting Gloves",
+    "Description": "Leather palm batting gloves with high-density foam",
+    "Price": 2999.00,
+    "PictureUrl": "images/products/gloves-adidas-1.png",
+    "ProductTypeId": 5,
+    "ProductBrandId": 2
+  },
+  {
+    "Name": "Adidas Predator Goalkeeper Gloves",
+    "Description": "Latex palm football goalkeeper gloves for firm grip",
+    "Price": 3799.00,
+    "PictureUrl": "images/products/gloves-adidas-2.png",
+    "ProductTypeId": 5,
+    "ProductBrandId": 2
+  },
+  {
+    "Name": "Nike Gym Training Gloves",
+    "Description": "Padded weightlifting gloves with breathable mesh back",
+    "Price": 1495.00,
+    "PictureUrl": "images/products/gloves-nike-1.png",
+    "ProductTypeId": 5,
+    "ProductBrandId": 1
+  },
+  {
+    "Name": "Nike Running Thermal Gloves",
+    "Description": "Touchscreen-friendly thermal gloves for cold runs",
+    "Price": 1695.00,
+    "PictureUrl": "images/products/gloves-nike-2.png",
+    "ProductTypeId": 5,
+    "ProductBrandId": 1
+  },
+  {
+    "Name": "HRX Grip Fit Gym Gloves",
+    "Description": "Anti-slip gym gloves with wrist support strap",
+    "Price": 599.00,
+    "PictureUrl": "images/products/gloves-hrx-1.png",
+    "ProductTypeId": 5,
+    "ProductBrandId": 4
+  }
+]
