@@ -18,16 +18,8 @@ namespace SportsStore.API.Controllers
             this._repo = productRepositary;
         }
 
-        [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<Product>>> GetProduct()
-        {
-            var products = await _repo.GetProductsAsync();
-
-            return Ok(products.Select(p => p.ToDto()).ToList());
-        }
-
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<Product>> GetProduct(int id)
+        public async Task<ActionResult<ProductToReturnDto>> GetProduct(int id)
         {
             var product = await _repo.GetProductByIdAsync(id);
 
@@ -54,6 +46,7 @@ namespace SportsStore.API.Controllers
             return Ok(productTypes);
         }
 
+        [HttpGet]
         public async Task<ActionResult<Pagination<ProductToReturnDto>>> GetProducts([FromQuery] ProductQueryParams queryParams)
         {
            (IReadOnlyList < Product > products, int count) = await _repo.GetProductsAsync(queryParams);
