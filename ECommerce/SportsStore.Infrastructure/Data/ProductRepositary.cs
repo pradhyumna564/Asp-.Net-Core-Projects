@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SportsStore.Core.Entities;
 using SportsStore.Core.Interfaces;
+using SportsStore.Core.Specifications;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,6 +36,32 @@ namespace SportsStore.Infrastructure.Data
         public async Task<IReadOnlyList<ProductType>> GetProductTypesAsync()
         {
             return await _dbcontext.ProductTypes.ToListAsync();
+        }
+
+        public async Task<(IReadOnlyList<Product> Items, int count)> GetProductsAsync(ProductQueryParams p)
+        {
+            var query = _dbcontext.Products.Include(p => p.ProductBrand).Include(p => p.ProductType).AsQueryable();
+            if (p.BrandId.HasValue)
+            {
+                query = query.Where(x=>x.ProductBrandId == p.BrandId);
+            }
+            if(p.TypeId.HasValue)
+            {
+                query = query.Where(x => x.ProductTypeId == p.TypeId);
+            }
+            if(!string.IsNullOrEmpty(p.Search))
+            {
+                query = query.Where(x=>x.Name.Contains(p.Search));
+            }
+            var count = await query.CountAsync();
+            query = p.Sort switch
+            {
+                "priceAsc" => query.OrderBy(x => x.Price),
+                "priceDesc" => query.OrderByDescending(x => x.Price),
+                _ => query.OrderBy(x => x.Name)
+            };
+            var items = await query.Skip((p.PageIndex - 1) * p.PageSize).Take(p.PageSize).ToListAsync();
+            return (items, count);
         }
     }
 }

@@ -19,10 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTOS\" />
-    <Folder Include="Errors\" />
-    <Folder Include="Extensions\" />
-    <Folder Include="Middleware\" />
     <Folder Include="Helpers\" />
   </ItemGroup>
 

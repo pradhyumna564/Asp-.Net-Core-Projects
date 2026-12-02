@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
 using SportsStore.Core.Entities;
 using SportsStore.Core.Interfaces;
+using SportsStore.API.Extensions;
+using SportsStore.API.Errors;
+using SportsStore.API.DTOS;
+using SportsStore.Core.Specifications;
 
 namespace SportsStore.API.Controllers
 {
@@ -19,7 +22,8 @@ namespace SportsStore.API.Controllers
         public async Task<ActionResult<IReadOnlyList<Product>>> GetProduct()
         {
             var products = await _repo.GetProductsAsync();
-            return Ok(products);
+
+            return Ok(products.Select(p => p.ToDto()).ToList());
         }
 
         [HttpGet("{id:int}")]
@@ -29,16 +33,17 @@ namespace SportsStore.API.Controllers
 
             if(product == null)
             {
-                return NotFound();
+                return NotFound(new ApiResponse(404));
             }
 
-            return Ok(product);
+            return Ok(product.ToDto());
         }
 
         [HttpGet("brands")]
         public async Task<ActionResult<IReadOnlyList<ProductBrand>>> GetProductBrand()
         {
             var productBrands = await _repo.GetProductBrandsAsync();
+
             return Ok(productBrands);
         }
 
@@ -49,6 +54,20 @@ namespace SportsStore.API.Controllers
             return Ok(productTypes);
         }
 
+        public async Task<ActionResult<Pagination<ProductToReturnDto>>> GetProducts([FromQuery] ProductQueryParams queryParams)
+        {
+           (IReadOnlyList < Product > products, int count) = await _repo.GetProductsAsync(queryParams);
+
+            var data = products.Select(p => p.ToDto()).ToList();
+            var pagination = new Pagination<ProductToReturnDto>
+            {
+                PageIndex = queryParams.PageIndex,
+                PageSize = queryParams.PageSize,
+                Count = count,
+                Data = data
+            };
+            return Ok(pagination);
+        }
 
     }
 }

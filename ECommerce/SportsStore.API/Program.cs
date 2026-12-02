@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SportsStore.Core.Interfaces;
 using SportsStore.Infrastructure.Data;
+using SportsStore.API.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IProductRepository,ProductRepositary>();
 
 var app = builder.Build();
+app.UseMiddleware<ExceptionMiddleware>();
 
 using var scope = app.Services.CreateScope();
 var services = scope.ServiceProvider;
