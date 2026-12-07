@@ -12,33 +12,33 @@ build_property.EntryPointFilePath =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = EmployeeManagementSystem
 build_property.RootNamespace = EmployeeManagementSystem
-build_property.ProjectDir = C:\Practice\OpenGL\Dot Net Practice\EmployeeManagementSystem\
+build_property.ProjectDir = D:\Github\Asp-.Net-Core-Projects\EmployeeManagementSystem\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Practice\OpenGL\Dot Net Practice\EmployeeManagementSystem
+build_property.MSBuildProjectDirectory = D:\Github\Asp-.Net-Core-Projects\EmployeeManagementSystem
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Practice/OpenGL/Dot Net Practice/EmployeeManagementSystem/Views/Home/About.cshtml]
+[D:/Github/Asp-.Net-Core-Projects/EmployeeManagementSystem/Views/Home/About.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBYm91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Practice/OpenGL/Dot Net Practice/EmployeeManagementSystem/Views/Home/Departments.cshtml]
+[D:/Github/Asp-.Net-Core-Projects/EmployeeManagementSystem/Views/Home/Departments.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxEZXBhcnRtZW50cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Practice/OpenGL/Dot Net Practice/EmployeeManagementSystem/Views/Home/Index.cshtml]
+[D:/Github/Asp-.Net-Core-Projects/EmployeeManagementSystem/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Practice/OpenGL/Dot Net Practice/EmployeeManagementSystem/Views/Shared/_Layout.cshtml]
+[D:/Github/Asp-.Net-Core-Projects/EmployeeManagementSystem/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Practice/OpenGL/Dot Net Practice/EmployeeManagementSystem/Views/_ViewStart.cshtml]
+[D:/Github/Asp-.Net-Core-Projects/EmployeeManagementSystem/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 

@@ -1,0 +1,18 @@
+<h2>Shop</h2>
+<p>{{ totalCount() }} products</p>
+
+<div class="grid">
+  @for (product of products(); track product.id) {
+    <div class="card">
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.productBrand }} · {{ product.productType }}</p>
+      <strong>{{ product.price | currency: 'INR' }}</strong>
+    </div>
+  }
+</div>
+
+<div class="pager">
+  <button (click)="previousPage()" [disabled]="pageIndex() === 1">Previous</button>
+  <span>Page {{ pageIndex() }}</span>
+  <button (click)="nextPage()" [disabled]="pageIndex() * pageSize >= totalCount()">Next</button>
+</div>

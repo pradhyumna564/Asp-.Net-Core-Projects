@@ -17,6 +17,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IProductRepository,ProductRepositary>();
 builder.Services.AddScoped<IBasketRepository, BasketRepository>();
+builder.Services.AddCors();
 
 var app = builder.Build();
 app.UseMiddleware<ExceptionMiddleware>();
@@ -44,6 +45,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors(policy => policy
+    .AllowAnyHeader()
+    .AllowAnyMethod()
+    .WithOrigins("http://localhost:4200"));
 
 app.UseAuthorization();
 
