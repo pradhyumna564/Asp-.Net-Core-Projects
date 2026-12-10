@@ -7,3 +7,9 @@ export interface Product {
   productBrand: string;
   productType: string;
 }
+
+
+export interface ProductType {
+  id: number;
+  name: string;
+}

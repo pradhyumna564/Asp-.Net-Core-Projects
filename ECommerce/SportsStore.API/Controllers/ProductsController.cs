@@ -5,6 +5,7 @@ using SportsStore.API.Extensions;
 using SportsStore.API.Errors;
 using SportsStore.API.DTOS;
 using SportsStore.Core.Specifications;
+using System.Diagnostics.Contracts;
 
 namespace SportsStore.API.Controllers
 {
@@ -13,9 +14,11 @@ namespace SportsStore.API.Controllers
     public class ProductsController : ControllerBase
     {
         private readonly IProductRepository _repo;
-        public ProductsController(IProductRepository productRepositary)
+        private readonly string _apiUrl;
+        public ProductsController(IProductRepository productRepositary, IConfiguration config)
         {
             this._repo = productRepositary;
+            this._apiUrl = config["ApiUrl"] ?? throw new InvalidOperationException("ApiUrl is missing");
         }
 
         [HttpGet("{id:int}")]
@@ -28,7 +31,7 @@ namespace SportsStore.API.Controllers
                 return NotFound(new ApiResponse(404));
             }
 
-            return Ok(product.ToDto());
+            return Ok(product.ToDto(_apiUrl));
         }
 
         [HttpGet("brands")]
@@ -51,7 +54,7 @@ namespace SportsStore.API.Controllers
         {
            (IReadOnlyList < Product > products, int count) = await _repo.GetProductsAsync(queryParams);
 
-            var data = products.Select(p => p.ToDto()).ToList();
+            var data = products.Select(p => p.ToDto(_apiUrl)).ToList();
             var pagination = new Pagination<ProductToReturnDto>
             {
                 PageIndex = queryParams.PageIndex,

@@ -5,7 +5,7 @@ namespace SportsStore.API.Extensions
 {
     public static class ProductMappingExtensions
     {
-        public static ProductToReturnDto ToDto(this Product product)
+        public static ProductToReturnDto ToDto(this Product product,string apiUrl)
         {
             return new ProductToReturnDto()
             {
@@ -13,7 +13,7 @@ namespace SportsStore.API.Extensions
                 Name = product.Name,
                 Description = product.Description,
                 Price = product.Price,
-                PictureUrl = product.PictureUrl,
+                PictureUrl = string.IsNullOrEmpty(product.PictureUrl) ? null : apiUrl + product.PictureUrl,
                 ProductBrand = product.ProductBrand?.Name,
                 ProductType = product.ProductType?.Name
             };

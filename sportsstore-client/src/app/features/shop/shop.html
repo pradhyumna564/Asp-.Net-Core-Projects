@@ -1,18 +1,117 @@
-<h2>Shop</h2>
-<p>{{ totalCount() }} products</p>
+<div class="row g-4">
 
-<div class="grid">
-  @for (product of products(); track product.id) {
-    <div class="card">
-      <h3>{{ product.name }}</h3>
-      <p>{{ product.productBrand }} · {{ product.productType }}</p>
-      <strong>{{ product.price | currency: 'INR' }}</strong>
+  <!-- ───── Sidebar: sort + filters ───── -->
+  <aside class="col-lg-3">
+    <div class="filters">
+      <h6 class="text-uppercase text-muted small fw-semibold mb-2">Sort</h6>
+      <select #sortSelect class="form-select mb-4" (change)="onSortSelected(sortSelect.value)">
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value" [selected]="option.value === params().sort">{{ option.label }}</option>
+        }
+      </select>
+
+      <h6 class="text-uppercase text-muted small fw-semibold mb-2">Brands</h6>
+      <div class="list-group mb-4">
+        <button type="button" class="list-group-item list-group-item-action"
+                [class.active]="params().brandId === 0" (click)="onBrandSelected(0)">All</button>
+        @for (brand of brands(); track brand.id) {
+          <button type="button" class="list-group-item list-group-item-action"
+                  [class.active]="params().brandId === brand.id" (click)="onBrandSelected(brand.id)">
+            {{ brand.name }}
+          </button>
+        }
+      </div>
+
+      <h6 class="text-uppercase text-muted small fw-semibold mb-2">Types</h6>
+      <div class="list-group">
+        <button type="button" class="list-group-item list-group-item-action"
+                [class.active]="params().typeId === 0" (click)="onTypeSelected(0)">All</button>
+        @for (type of types(); track type.id) {
+          <button type="button" class="list-group-item list-group-item-action"
+                  [class.active]="params().typeId === type.id" (click)="onTypeSelected(type.id)">
+            {{ type.name }}
+          </button>
+        }
+      </div>
     </div>
-  }
-</div>
+  </aside>
 
-<div class="pager">
-  <button (click)="previousPage()" [disabled]="pageIndex() === 1">Previous</button>
-  <span>Page {{ pageIndex() }}</span>
-  <button (click)="nextPage()" [disabled]="pageIndex() * pageSize >= totalCount()">Next</button>
+  <!-- ───── Products ───── -->
+  <section class="col-lg-9">
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+      <span class="text-muted small">
+        @if (totalCount() > 0) {
+          Showing <strong>{{ showingFrom() }}–{{ showingTo() }}</strong> of <strong>{{ totalCount() }}</strong> products
+        } @else {
+          No products found
+        }
+      </span>
+
+      <div class="input-group search-box">
+        <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
+        <input #searchInput type="search" class="form-control" placeholder="Search products"
+               (keyup.enter)="onSearch(searchInput.value)">
+        <button class="btn btn-primary" type="button" (click)="onSearch(searchInput.value)">Search</button>
+        <button class="btn btn-outline-secondary" type="button" (click)="onReset(searchInput)">Reset</button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-exclamation-triangle"></i> {{ error() }}
+      </div>
+    }
+
+    @if (loading() && products().length === 0) {
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading…</span>
+        </div>
+      </div>
+    }
+
+    @if (!loading() && !error() && products().length === 0) {
+      <div class="text-center text-muted py-5">
+        <i class="bi bi-search fs-1 d-block mb-2"></i>
+        <p class="mb-3">No products match your filters.</p>
+        <button class="btn btn-outline-primary btn-sm" (click)="onReset(searchInput)">Clear filters</button>
+      </div>
+    }
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4" [class.opacity-50]="loading()">
+      @for (product of products(); track product.id) {
+        <div class="col">
+          <div class="card h-100 shadow-sm product-card">
+           <div class="product-img">
+              <img [src]="product.pictureUrl" [alt]="product.name" loading="lazy" class="card-img-top">
+            </div>
+            <div class="card-body d-flex flex-column">
+              <span class="badge text-bg-light border align-self-start mb-2">{{ product.productType }}</span>
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text text-muted small mb-3">{{ product.productBrand }}</p>
+              <p class="fs-5 fw-bold text-primary mb-0 mt-auto">{{ product.price | currency: 'INR' }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <nav class="mt-4" aria-label="Product pages">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="params().pageIndex === 1">
+            <button type="button" class="page-link" (click)="previousPage()">Previous</button>
+          </li>
+          @for (page of pages(); track page) {
+            <li class="page-item" [class.active]="page === params().pageIndex">
+              <button type="button" class="page-link" (click)="goToPage(page)">{{ page }}</button>
+            </li>
+          }
+          <li class="page-item" [class.disabled]="params().pageIndex === totalPages()">
+            <button type="button" class="page-link" (click)="nextPage()">Next</button>
+          </li>
+        </ul>
+      </nav>
+    }
+  </section>
 </div>
