@@ -1,0 +1,52 @@
+<div class="row justify-content-center">
+  <div class="col-sm-10 col-md-7 col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <i class="bi bi-person-plus fs-1 text-primary"></i>
+          <h1 class="h4 mt-2 mb-1">Create your account</h1>
+          <p class="text-muted small mb-0">It takes less than a minute</p>
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-danger py-2 small" role="alert">{{ error() }}</div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="mb-3">
+            <label for="displayName" class="form-label">Name</label>
+            <input id="displayName" type="text" class="form-control" formControlName="displayName"
+                   autocomplete="name" [class.is-invalid]="showError('displayName')">
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" type="email" class="form-control" formControlName="email"
+                   autocomplete="email" [class.is-invalid]="showError('email')">
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" type="password" class="form-control" formControlName="password"
+                   autocomplete="new-password" [class.is-invalid]="showError('password')">
+            <div class="form-text">At least 6 characters, with an uppercase letter, a lowercase letter and a number.</div>
+            <div class="invalid-feedback">Password doesn't meet the rules above.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="submitting()">
+            @if (submitting()) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            }
+            Create account
+          </button>
+        </form>
+
+        <p class="text-center small text-muted mt-4 mb-0">
+          Already have an account? <a routerLink="/account/login">Log in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

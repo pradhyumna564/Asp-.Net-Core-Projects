@@ -50,7 +50,7 @@
       <div class="input-group search-box">
         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
         <input #searchInput type="search" class="form-control" placeholder="Search products"
-               (keyup.enter)="onSearch(searchInput.value)">
+               [value]="params().search" (keyup.enter)="onSearch(searchInput.value)">
         <button class="btn btn-primary" type="button" (click)="onSearch(searchInput.value)">Search</button>
         <button class="btn btn-outline-secondary" type="button" (click)="onReset(searchInput)">Reset</button>
       </div>
@@ -82,14 +82,24 @@
       @for (product of products(); track product.id) {
         <div class="col">
           <div class="card h-100 shadow-sm product-card">
-           <div class="product-img">
+            <div class="product-img">
               <img [src]="product.pictureUrl" [alt]="product.name" loading="lazy" class="card-img-top">
             </div>
             <div class="card-body d-flex flex-column">
               <span class="badge text-bg-light border align-self-start mb-2">{{ product.productType }}</span>
-              <h5 class="card-title">{{ product.name }}</h5>
+              <h5 class="card-title">
+                <!-- stretched-link: the whole card becomes clickable and opens /shop/{id} -->
+                <a [routerLink]="['/shop', product.id]" class="stretched-link text-decoration-none text-reset">{{ product.name }}</a>
+              </h5>
               <p class="card-text text-muted small mb-3">{{ product.productBrand }}</p>
-              <p class="fs-5 fw-bold text-primary mb-0 mt-auto">{{ product.price | currency: 'INR' }}</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto">
+                <span class="fs-5 fw-bold text-primary">{{ product.price | currency: 'INR' }}</span>
+                <!-- position-relative + z-2 lifts the button above the stretched link, so it gets its own click -->
+                <button type="button" class="btn btn-outline-primary btn-sm position-relative z-2"
+                        (click)="addToBasket(product)" [attr.aria-label]="'Add ' + product.name + ' to basket'">
+                  <i class="bi bi-cart-plus"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>

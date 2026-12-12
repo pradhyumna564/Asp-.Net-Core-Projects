@@ -1,19 +1,58 @@
-<nav class="navbar navbar-dark bg-primary sticky-top shadow-sm">
-  <div class="container">
-    <a class="navbar-brand fw-semibold" routerLink="/">
-      <i class="bi bi-bag-heart me-1"></i> SportsStore
-    </a>
+<div class="d-flex flex-column min-vh-100">
 
-    <div class="d-flex align-items-center gap-3">
-      <button type="button" class="btn btn-link text-white position-relative p-0" aria-label="Basket">
-        <i class="bi bi-cart3 fs-4"></i>
-        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">0</span>
-      </button>
-      <button type="button" class="btn btn-outline-light btn-sm">Login</button>
+  <!-- ───── Navbar (on every page) ───── -->
+  <nav class="navbar navbar-dark bg-primary sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" routerLink="/">
+        <i class="bi bi-bag-heart me-1"></i> SportsStore
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <a routerLink="/basket" class="text-white position-relative" aria-label="Basket">
+          <i class="bi bi-cart3 fs-4"></i>
+          @if (basketService.itemCount() > 0) {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+              {{ basketService.itemCount() }}
+            </span>
+          }
+        </a>
+
+        @if (accountService.currentUser(); as user) {
+          <span class="text-white small d-none d-sm-inline">
+            <i class="bi bi-person-circle me-1"></i>Hi, {{ user.displayName }}
+          </span>
+          <button type="button" class="btn btn-outline-light btn-sm" (click)="logout()">Logout</button>
+        } @else {
+          <a routerLink="/account/login" class="btn btn-outline-light btn-sm">Login</a>
+          <a routerLink="/account/register" class="btn btn-light btn-sm d-none d-sm-inline-block">Register</a>
+        }
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
 
-<main class="container py-4">
-  <router-outlet />
-</main>
+  <!-- ───── The current page goes here ───── -->
+  <main class="container py-4 flex-grow-1">
+    <router-outlet />
+  </main>
+
+  <!-- ───── Footer ───── -->
+  <footer class="border-top bg-body py-3">
+    <div class="container small text-muted d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; {{ year }} SportsStore</span>
+      <span>Built with ASP.NET Core 8 &amp; Angular</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ───── Toast messages (bottom-right) ───── -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div [class]="'toast show align-items-center border-0 text-bg-' + toast.type" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body">{{ toast.message }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Close"
+                (click)="toastService.dismiss(toast.id)"></button>
+      </div>
+    </div>
+  }
+</div>

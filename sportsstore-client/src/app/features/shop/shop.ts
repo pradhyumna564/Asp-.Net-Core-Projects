@@ -1,25 +1,27 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { ShopService } from '../../core/services/shop-service';
+import { BasketService } from '../../core/services/basket-service';
 import { Product, ProductType } from '../../shared/models/product';
 import { Brand } from '../../shared/models/brand';
 import { ShopParams, defaultShopParams } from '../../shared/models/shop-params';
 
-
 @Component({
   selector: 'app-shop',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, RouterLink],
   templateUrl: './shop.html',
   styleUrl: './shop.scss'
 })
 export class Shop implements OnInit {
   private shopService = inject(ShopService);
+  private basketService = inject(BasketService);
 
   products = signal<Product[]>([]);
   brands = signal<Brand[]>([]);
   types = signal<ProductType[]>([]);
   totalCount = signal(0);
-  params = signal<ShopParams>({ ...defaultShopParams });
+  params = this.shopService.shopParams;   // the SAME signal the service holds → filters are remembered
   loading = signal(false);
   error = signal<string | null>(null);
 
@@ -67,6 +69,10 @@ export class Shop implements OnInit {
         this.loading.set(false);
       }
     });
+  }
+
+  addToBasket(product: Product) {
+    this.basketService.addItem(product);
   }
 
   // One place to change params + reload. Copies the old object and overwrites only what changed.

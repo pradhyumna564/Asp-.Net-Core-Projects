@@ -1,0 +1,20 @@
+.item-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+
+.qty {
+  width: 120px;
+}
+
+.line-total {
+  min-width: 100px;
+}
+
+// On phones, let the row wrap instead of squeezing everything onto one line.
+@media (max-width: 575.98px) {
+  .list-group-item > .d-flex {
+    flex-wrap: wrap;
+  }
+}
