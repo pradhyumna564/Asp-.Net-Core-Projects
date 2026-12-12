@@ -1,2 +1,0 @@
-wwwroot\StyleSheet.css
-C:\Practice\OpenGL\Dot Net Practice\EmployeeManagementSystem\wwwroot\StyleSheet.css
